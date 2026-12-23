@@ -1,0 +1,32 @@
+[project]
+name = "mednav-backend"
+version = "0.1.0"
+description = "MedNav – Local EHR Navigator Agent backend (FastAPI + LangGraph)"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+# Explicit rule set: results no longer drift when ruff changes its defaults
+# (Run B saw new rule families appear between runs with no code change).
+select = [
+  "E", "W",   # pycodestyle
+  "F",        # pyflakes
+  "I",        # import order
+  "B",        # bugbear
+  "UP",       # pyupgrade (py311)
+  "ASYNC",    # async pitfalls (blocking calls in async code)
+  "BLE",      # blind `except Exception`
+]
+ignore = ["E501"]  # line length is handled by review, not lint
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["BLE", "B011"]

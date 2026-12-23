@@ -1,0 +1,80 @@
+{
+  "resourceType": "Bundle",
+  "type": "transaction",
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:11111111-1111-4111-8111-111111111111",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "pat-001",
+        "identifier": [
+          {
+            "system": "http://mednav.local/mrn",
+            "value": "MRN-1001",
+            "type": { "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/v2-0203", "code": "MR" }] }
+          }
+        ],
+        "name": [{ "given": ["Ada"], "family": "Lovelace" }],
+        "gender": "female",
+        "birthDate": "1985-06-15"
+      },
+      "request": { "method": "PUT", "url": "Patient/pat-001" }
+    },
+    {
+      "fullUrl": "urn:uuid:22222222-2222-4222-8222-222222222222",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "obs-hba1c-001",
+        "status": "final",
+        "category": [
+          { "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/observation-category", "code": "laboratory" }] }
+        ],
+        "code": {
+          "coding": [
+            { "system": "http://loinc.org", "code": "4548-4", "display": "Hemoglobin A1c" }
+          ],
+          "text": "Hemoglobin A1c"
+        },
+        "subject": { "reference": "Patient/pat-001" },
+        "effectiveDateTime": "2026-10-01T09:00:00Z",
+        "valueQuantity": { "value": 7.1, "unit": "%", "system": "http://unitsofmeasure.org", "code": "%" }
+      },
+      "request": { "method": "PUT", "url": "Observation/obs-hba1c-001" }
+    },
+    {
+      "fullUrl": "urn:uuid:33333333-3333-4333-8333-333333333333",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "cond-diabetes-001",
+        "clinicalStatus": {
+          "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/condition-clinical", "code": "active" }]
+        },
+        "code": {
+          "coding": [
+            { "system": "http://snomed.info/sct", "code": "44054006", "display": "Diabetes mellitus type 2" }
+          ],
+          "text": "Type 2 diabetes mellitus"
+        },
+        "subject": { "reference": "Patient/pat-001" },
+        "onsetDateTime": "2021-03-10"
+      },
+      "request": { "method": "PUT", "url": "Condition/cond-diabetes-001" }
+    },
+    {
+      "fullUrl": "urn:uuid:44444444-4444-4444-8444-444444444444",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "med-metformin-001",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [{ "system": "http://www.nlm.nih.gov/research/umls/rxnorm", "code": "860975", "display": "Metformin 500 MG" }],
+          "text": "Metformin 500 mg oral tablet"
+        },
+        "subject": { "reference": "Patient/pat-001" },
+        "authoredOn": "2026-09-20"
+      },
+      "request": { "method": "PUT", "url": "MedicationRequest/med-metformin-001" }
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "resourceType": "Bundle",
+  "type": "transaction",
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:synthetic-patient-pat-002",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "pat-002",
+        "identifier": [
+          {
+            "system": "http://mednav.local/mrn",
+            "value": "MRN-002",
+            "type": {
+              "coding": [
+                {
+                  "code": "MR"
+                }
+              ]
+            }
+          }
+        ],
+        "name": [
+          {
+            "given": [
+              "Grace"
+            ],
+            "family": "Hopper"
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1998-04-02"
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Patient/pat-002"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:synthetic-observation-obs-002-weight",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "obs-002-weight",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "29463-7",
+              "display": "Body weight"
+            }
+          ],
+          "text": "Body weight"
+        },
+        "subject": {
+          "reference": "Patient/pat-002"
+        },
+        "effectiveDateTime": "2026-08-01T07:30:00Z",
+        "valueQuantity": {
+          "value": 64.2,
+          "unit": "kg",
+          "system": "http://unitsofmeasure.org",
+          "code": "kg"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Observation/obs-002-weight"
+      }
+    }
+  ]
+}

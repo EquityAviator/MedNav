@@ -1,0 +1,315 @@
+{
+  "generated_at": "2026-12-16T03:11:46.763212+00:00",
+  "run_label": "A-baseline",
+  "measured": {
+    "context_ceiling_fake": {
+      "status": "pass",
+      "value_tokens": 713,
+      "target": 3000,
+      "evidence": [
+        "06_dataflow/results.jsonl#DF-04"
+      ]
+    },
+    "fact_traceability_fake": {
+      "status": "pass",
+      "value": "4/4 raw ids resolved",
+      "evidence": [
+        "06_dataflow/results.jsonl#DF-05",
+        "06_dataflow/results.jsonl#DF-06"
+      ]
+    },
+    "no_data_correctness_fake": {
+      "status": "pass",
+      "evidence": [
+        "05_integration/results.jsonl#I-07"
+      ]
+    },
+    "synthesis_failure_distinct_fake": {
+      "status": "pass",
+      "evidence": [
+        "05_integration/results.jsonl#I-08"
+      ]
+    },
+    "retrieval_gap_honesty_fake": {
+      "status": "fail",
+      "evidence": [
+        "05_integration/results.jsonl#I-13",
+        "summary/defects.jsonl#D-005"
+      ]
+    },
+    "loopback_binding": {
+      "status": "fail",
+      "evidence": [
+        "10_privacy/results.jsonl#P-04"
+      ]
+    },
+    "L-01": {
+      "status": "fail",
+      "observed": {
+        "without_fallback": {
+          "trials": 50,
+          "structured_pct": 78.0,
+          "text_fallback_pct": 0.0,
+          "unparseable_pct": 22.0,
+          "schema_valid_pct": 78.0,
+          "wrong_tool_pct": 0.0,
+          "hallucinated_arg_pct": 0.0,
+          "usable_pct": 78.0
+        },
+        "with_fallback": {
+          "trials": 50,
+          "structured_pct": 78.0,
+          "text_fallback_pct": 0.0,
+          "unparseable_pct": 22.0,
+          "schema_valid_pct": 78.0,
+          "wrong_tool_pct": 0.0,
+          "hallucinated_arg_pct": 0.0,
+          "usable_pct": 78.0
+        }
+      },
+      "evidence": [
+        "07_llm/probe_results.json",
+        "07_llm/raw_samples/llm_calls.jsonl"
+      ]
+    },
+    "L-02": {
+      "status": "fail",
+      "observed": {
+        "usable_without_fallback_normalized_pct": 78.0,
+        "usable_without_fallback_pre_pct": 80.0,
+        "delta_points": -2.0,
+        "app_debug_flag_exists": false,
+        "testability": "harness-level A/B using the captured before/after schemas; application has no normalization toggle"
+      },
+      "evidence": [
+        "07_llm/probe_results.json"
+      ]
+    },
+    "L-03": {
+      "status": "pass",
+      "observed": {
+        "largest_perfect_recall_tokens": 8192,
+        "first_failure_tokens": 2048,
+        "failure_mode": "non_monotonic_empty_outputs",
+        "max_observed_mednav_fhir_tokens": 713,
+        "max_tokens": 512
+      },
+      "evidence": [
+        "07_llm/truncation_probe.json",
+        "06_dataflow/payload_stats.json"
+      ]
+    },
+    "L-04": {
+      "status": "pass",
+      "observed": {
+        "seed_accepted": true,
+        "temperature_0_distinct_outputs": 1,
+        "default_temperature_distinct_outputs": 1
+      },
+      "evidence": [
+        "07_llm/determinism.json"
+      ]
+    },
+    "L-05": {
+      "status": "pass",
+      "observed": [
+        {
+          "variant": "none",
+          "http_status": 200,
+          "valid_json": true,
+          "answer_preview": "{\n\"answer\": 4\n}",
+          "error": null
+        },
+        {
+          "variant": "json_object",
+          "http_status": 400,
+          "valid_json": false,
+          "answer_preview": "",
+          "error": "'response_format.type' must be 'json_schema' or 'text'"
+        },
+        {
+          "variant": "json_schema",
+          "http_status": 200,
+          "valid_json": true,
+          "answer_preview": "{\n  \"answer\": 4\n}",
+          "error": null
+        }
+      ],
+      "evidence": [
+        "07_llm/structured_output.json"
+      ]
+    },
+    "L-06": {
+      "status": "skip",
+      "observed": {
+        "status": "not_run",
+        "reason": "Human authorized only the primary backend/quant; no second quant or backend was loaded for Run A.",
+        "required_by_protocol": "§11.6 minimum two quants or backends",
+        "parity_gate": "not_measured"
+      },
+      "evidence": [
+        "07_llm/quant_comparison.json"
+      ]
+    },
+    "L-07": {
+      "status": "pass",
+      "observed": {
+        "stability_pct": 90.0,
+        "stable_questions": 9
+      },
+      "evidence": [
+        "07_llm/prompt_sensitivity.json"
+      ]
+    },
+    "EVAL:Tool-call validity": {
+      "status": "fail",
+      "measured": "78.0% usable tool calls (raw-output probe)",
+      "target": ">=95%",
+      "evidence": "07_llm/probe_results.json#L-01"
+    },
+    "EVAL:Fact traceability": {
+      "status": "fail",
+      "measured": "151/176 claims supported",
+      "target": "100%",
+      "evidence": "08_eval/metrics.json"
+    },
+    "EVAL:Hallucination rate": {
+      "status": "pass",
+      "measured": "0/176 unsupported claims",
+      "target": "0%",
+      "evidence": "08_eval/metrics.json"
+    },
+    "EVAL:Context ceiling": {
+      "status": "pass",
+      "measured": "486 estimated FHIR tokens",
+      "target": "<=3000",
+      "evidence": "08_eval/metrics.json"
+    },
+    "EVAL:Retrieval-gap honesty": {
+      "status": "not_applicable",
+      "measured": "0/0 gaps stated",
+      "target": "100%",
+      "evidence": "08_eval/metrics.json"
+    },
+    "EVAL:No-data correctness": {
+      "status": "pass",
+      "measured": "14/14",
+      "target": "100%",
+      "evidence": "08_eval/metrics.json"
+    },
+    "EVAL:Provenance separation": {
+      "status": "not_applicable",
+      "measured": "not_applicable",
+      "target": "N/A in v1",
+      "evidence": "Protocol §13.3"
+    },
+    "EVAL:Latency complete": {
+      "status": "fail",
+      "measured": "p50=48303ms p95=150651ms",
+      "target": "<60-90s",
+      "evidence": "08_eval/metrics.json"
+    },
+    "EVAL:Frozen eval pass rate": {
+      "status": "fail",
+      "measured": "80/84 run checks",
+      "target": "report",
+      "evidence": "08_eval/metrics.json"
+    },
+    "EVAL:Quant parity": {
+      "status": "not_measured",
+      "measured": "not_run",
+      "target": "<=5 points delta",
+      "evidence": "07_llm/quant_comparison.json"
+    },
+    "PERF-01": {
+      "status": "fail",
+      "observed": {
+        "p50_ms": 47238,
+        "p95_ms": 160390,
+        "ttfb_p50_ms": 21742,
+        "ttfb_p95_ms": 122393
+      },
+      "evidence": [
+        "12_performance/latency.json"
+      ]
+    },
+    "PERF-02": {
+      "status": "skip",
+      "observed": {
+        "status": "not_measured",
+        "reason": "psutil/nvidia-smi telemetry unavailable in the test venv; no OS-level sampler was added because Run A cannot modify application or system configuration.",
+        "required_by_protocol": "§17.2 backend/HAPI/LLM CPU, RSS, GPU util and VRAM peaks"
+      },
+      "evidence": [
+        "12_performance/resources.json"
+      ]
+    },
+    "PERF-03": {
+      "status": "pass",
+      "observed": {
+        "runs": 200,
+        "failures": 0,
+        "first10_mean_ms": 187.2,
+        "last10_mean_ms": 181,
+        "latency_drift_pct": -3.3,
+        "p50_ms": 183,
+        "p95_ms": 206,
+        "resource_growth": "not_measured: psutil unavailable; no OS telemetry installed in venv",
+        "sqlite_growth_bytes": "not_measured: cache disabled by default; no separate soak database"
+      },
+      "evidence": [
+        "12_performance/soak.json"
+      ]
+    },
+    "PERF-04": {
+      "status": "pass",
+      "observed": {
+        "/fhir/Patient": {
+          "runs": 10,
+          "mean_ms": 3.9,
+          "p95_ms": 6
+        },
+        "/fhir/Observation": {
+          "runs": 10,
+          "mean_ms": 4.8,
+          "p95_ms": 6
+        },
+        "/fhir/Condition": {
+          "runs": 10,
+          "mean_ms": 3.9,
+          "p95_ms": 7
+        },
+        "/fhir/MedicationRequest": {
+          "runs": 10,
+          "mean_ms": 4,
+          "p95_ms": 6
+        }
+      },
+      "evidence": [
+        "12_performance/fhir_perf.json"
+      ]
+    },
+    "PERF-05": {
+      "status": "skip",
+      "observed": "Skipped: application emits no heartbeat/id frames (D-004), so an idle stream cannot be kept alive by design.",
+      "evidence": [
+        "summary/defects.jsonl#D-004"
+      ]
+    }
+  },
+  "deferred_to_run_b": [],
+  "not_measured": [
+    "coverage line/branch",
+    "schemathesis stateful fuzz",
+    "browser E2E/a11y/animation",
+    "network-namespace offline test",
+    "cache hit behavior",
+    "PDF export",
+    "quant comparison",
+    "OS-level CPU/RSS/GPU telemetry",
+    "30-minute idle SSE soak",
+    "quant comparison",
+    "OS-level CPU/RSS/GPU telemetry",
+    "30-minute idle SSE soak"
+  ]
+}

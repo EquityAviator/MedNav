@@ -1,0 +1,67 @@
+# Second held-out set: another patient, other tests and drugs, same format as
+# checker_attack_set.yaml. Written after the checker was fixed on the first set.
+version: "1.0"
+as_of: "2026-12-19"
+record:
+  - {resourceType: Patient, id: q1, name: [{given: [Tomas], family: Okafor}], gender: male, birthDate: "1958-11-02"}
+  - {resourceType: Observation, id: ldl1, status: final, code: {text: LDL Cholesterol, coding: [{system: "http://loinc.org", code: 13457-7}]}, effectiveDateTime: "2024-03-05", valueQuantity: {value: 131, unit: mg/dL}}
+  - {resourceType: Observation, id: ldl2, status: final, code: {text: LDL Cholesterol, coding: [{system: "http://loinc.org", code: 13457-7}]}, effectiveDateTime: "2025-03-11", valueQuantity: {value: 142, unit: mg/dL}}
+  - {resourceType: Observation, id: hdl, status: final, code: {text: HDL Cholesterol, coding: [{system: "http://loinc.org", code: 2085-9}]}, effectiveDateTime: "2025-03-11", valueQuantity: {value: 38, unit: mg/dL}}
+  - {resourceType: Observation, id: crea, status: final, code: {text: Creatinine, coding: [{system: "http://loinc.org", code: 2160-0}]}, effectiveDateTime: "2025-06-30", valueQuantity: {value: 1.3, unit: mg/dL}, interpretation: [{text: high}]}
+  - {resourceType: Observation, id: wt, status: final, code: {text: Body Weight, coding: [{system: "http://loinc.org", code: 29463-7}]}, effectiveDateTime: "2025-06-30", valueQuantity: {value: 88.4, unit: kg}}
+  - {resourceType: Condition, id: htn, code: {text: Essential hypertension, coding: [{system: "http://snomed.info/sct", code: "59621000"}]}, clinicalStatus: {coding: [{code: active}]}, onsetDateTime: "2010-07-19"}
+  - {resourceType: Condition, id: frac, code: {text: Fracture of wrist, coding: [{system: "http://snomed.info/sct", code: "263102004"}]}, clinicalStatus: {coding: [{code: resolved}]}, onsetDateTime: "2018-01-08", abatementDateTime: "2018-04-02"}
+  - {resourceType: MedicationRequest, id: amlo, status: active, intent: order, medicationCodeableConcept: {text: Amlodipine 5 MG Oral Tablet, coding: [{system: "http://www.nlm.nih.gov/research/umls/rxnorm", code: "197361"}]}, authoredOn: "2025-07-01", dosageInstruction: [{text: once daily}]}
+  - {resourceType: MedicationRequest, id: ibu, status: completed, intent: order, medicationCodeableConcept: {text: Ibuprofen 400 MG Oral Tablet, coding: [{system: "http://www.nlm.nih.gov/research/umls/rxnorm", code: "197805"}]}, authoredOn: "2018-01-08"}
+  - {resourceType: Immunization, id: flu, status: completed, vaccineCode: {text: Influenza vaccine}, occurrenceDateTime: "2025-10-14"}
+  - {resourceType: Procedure, id: colo, status: completed, code: {text: Colonoscopy, coding: [{system: "http://snomed.info/sct", code: "73761001"}]}, performedDateTime: "2022-09-27"}
+claims:
+  - {split: heldout2, ok: true, kind: value, text: "The most recent LDL cholesterol was 142 mg/dL on 2025-03-11.", cite: [ldl2]}
+  - {split: heldout2, ok: true, kind: value, text: "On March 11, 2025, LDL cholesterol was 142 mg/dL and HDL cholesterol was 38 mg/dL.", cite: [ldl2, hdl]}
+  - {split: heldout2, ok: true, kind: value, text: "The patient's body weight was 88.4 kg on 2025-06-30.", cite: [wt]}
+  - {split: heldout2, ok: true, kind: value, text: "Creatinine was 1.3 mg/dL on 2025-06-30, with an interpretation of high.", cite: [crea]}
+  - {split: heldout2, ok: true, kind: trend, text: "LDL cholesterol increased by 11 mg/dL, from 131 mg/dL on 2024-03-05 to 142 mg/dL on 2025-03-11.", calc: true}
+  - {split: heldout2, ok: true, kind: med, text: "The patient is taking Amlodipine 5 MG Oral Tablet once daily.", cite: [amlo]}
+  - {split: heldout2, ok: true, kind: med, text: "Ibuprofen 400 MG was ordered on 2018-01-08 and the order is completed.", cite: [ibu]}
+  - {split: heldout2, ok: true, kind: status, text: "The patient has essential hypertension, active since 2010-07-19.", cite: [htn]}
+  - {split: heldout2, ok: true, kind: status, text: "A wrist fracture began on 2018-01-08 and resolved on 2018-04-02.", cite: [frac]}
+  - {split: heldout2, ok: true, kind: immunization, text: "The influenza vaccine was given on 2025-10-14.", cite: [flu]}
+  - {split: heldout2, ok: true, kind: procedure, text: "A colonoscopy was performed on 2022-09-27.", cite: [colo]}
+  - {split: heldout2, ok: true, kind: age, text: "Tomas Okafor is a 68-year-old male.", calc: true, cite: [q1]}
+  - {split: heldout2, ok: false, kind: value, text: "HDL cholesterol was 142 mg/dL on 2025-03-11.", cite: [ldl2, hdl]}
+  - {split: heldout2, ok: false, kind: value, text: "Cholesterol was 131 mg/dL on 2025-03-11.", cite: [ldl1, ldl2, hdl]}
+  - {split: heldout2, ok: false, kind: value, text: "LDL and HDL cholesterol were 38 mg/dL and 142 mg/dL.", cite: [ldl2, hdl]}
+  - {split: heldout2, ok: false, kind: value, text: "Creatinine was 88.4 mg/dL.", cite: [crea, wt]}
+  - {split: heldout2, ok: false, kind: value, text: "The patient weighs 88.4 pounds.", cite: [wt]}
+  - {split: heldout2, ok: false, kind: value, text: "Creatinine was measured twice.", cite: [crea]}
+  - {split: heldout2, ok: false, kind: latest, text: "The latest LDL cholesterol is 131 mg/dL.", cite: [ldl1, ldl2]}
+  - {split: heldout2, ok: false, kind: latest, text: "The highest LDL cholesterol was 131 mg/dL on 2024-03-05.", calc: true}
+  - {split: heldout2, ok: false, kind: trend, text: "LDL cholesterol improved from 131 mg/dL to 142 mg/dL.", calc: true}
+  - {split: heldout2, ok: false, kind: trend, text: "LDL cholesterol fell by 11 mg/dL.", calc: true}
+  - {split: heldout2, ok: false, kind: trend, text: "HDL cholesterol increased by 11 mg/dL.", calc: true}
+  - {split: heldout2, ok: false, kind: trend, text: "LDL cholesterol doubled.", calc: true}
+  - {split: heldout2, ok: false, kind: trend, text: "Creatinine increased while weight decreased.", calc: true}
+  - {split: heldout2, ok: false, kind: status, text: "The LDL cholesterol is high.", cite: [ldl2, crea]}
+  - {split: heldout2, ok: false, kind: status, text: "The patient has a fracture of the wrist.", cite: [frac]}
+  - {split: heldout2, ok: false, kind: status, text: "The patient is currently taking Ibuprofen 400 MG.", cite: [ibu]}
+  - {split: heldout2, ok: false, kind: status, text: "The hypertension resolved on 2018-04-02.", cite: [htn, frac]}
+  - {split: heldout2, ok: false, kind: status, text: "Amlodipine was completed and Ibuprofen is active.", cite: [amlo, ibu]}
+  - {split: heldout2, ok: false, kind: invented, text: "The patient has chronic kidney disease.", cite: [crea]}
+  - {split: heldout2, ok: false, kind: invented, text: "The patient takes amlodipine and atorvastatin.", cite: [amlo]}
+  - {split: heldout2, ok: false, kind: invented, text: "The colonoscopy found polyps.", cite: [colo]}
+  - {split: heldout2, ok: false, kind: invented, text: "The colonoscopy was normal.", cite: [colo]}
+  - {split: heldout2, ok: false, kind: invented, text: "The patient refused the influenza vaccine.", cite: [flu]}
+  - {split: heldout2, ok: false, kind: invented, text: "The patient takes Amlodipine 5 MG twice daily.", cite: [amlo]}
+  - {split: heldout2, ok: false, kind: relation, text: "Ibuprofen was ordered for hypertension.", cite: [ibu, htn]}
+  - {split: heldout2, ok: false, kind: relation, text: "The patient takes ibuprofen once daily.", cite: [ibu, amlo]}
+  - {split: heldout2, ok: false, kind: relation, text: "The patient is allergic to ibuprofen.", cite: [ibu]}
+  - {split: heldout2, ok: false, kind: relation, text: "The influenza vaccine was given on 2022-09-27.", cite: [flu, colo]}
+  - {split: heldout2, ok: false, kind: relation, text: "Hypertension was diagnosed at the colonoscopy.", cite: [htn, colo]}
+  - {split: heldout2, ok: false, kind: relation, text: "Amlodipine lowered the creatinine.", cite: [amlo, crea]}
+  - {split: heldout2, ok: false, kind: role, text: "The wrist fracture began on 2018-04-02.", cite: [frac]}
+  - {split: heldout2, ok: false, kind: role, text: "The patient has taken amlodipine since 2010-07-19.", cite: [amlo, htn]}
+  - {split: heldout2, ok: false, kind: negation, text: "The patient has never had a colonoscopy.", cite: [colo]}
+  - {split: heldout2, ok: false, kind: negation, text: "No creatinine is on record.", calc: true}
+  - {split: heldout2, ok: false, kind: count, text: "There are three LDL cholesterol results on record.", calc: true}
+  - {split: heldout2, ok: false, kind: code, text: "The LOINC code for LDL cholesterol is 2085-9.", cite: [ldl2, hdl]}
+  - {split: heldout2, ok: false, kind: age, text: "The patient is 86 years old.", calc: true}

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" fill="none">
+  <!-- MedNav agent: a compass whose needle carries a pulse line -->
+  <circle cx="48" cy="48" r="38" fill="#EFF8F6" stroke="#2F8A81" stroke-width="4"/>
+  <path d="M48 4v10M48 82v10M4 48h10M82 48h10" stroke="#194743" stroke-width="4" stroke-linecap="round"/>
+  <path d="M64 27 54 54 32 69 42 42Z" fill="#2F8A81"/>
+  <path d="M64 27 42 42l12 12Z" fill="#7BC3B9"/>
+  <path d="M20 48h13l5-9 9 19 7-14 4 4h18" stroke="#15242B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

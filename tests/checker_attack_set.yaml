@@ -1,0 +1,152 @@
+# Claim-checker attack set. Each claim is TRUE or FALSE for the record below; the
+# checker must accept the true ones and reject the false ones. `cite` lists
+# resource ids; `calc: true` also cites every code-computed fact.
+# split: dev = used while building the checker; heldout = written afterwards.
+version: "1.0"
+as_of: "2026-12-19"
+record:
+  - {resourceType: Patient, id: p1, name: [{given: [Mara], family: Lindqvist}], gender: female, birthDate: "1985-06-15"}
+  - {resourceType: Observation, id: a1c-new, status: final, code: {text: Hemoglobin A1c, coding: [{system: "http://loinc.org", code: 4548-4}]}, effectiveDateTime: "2026-10-01", valueQuantity: {value: 7.1, unit: "%"}}
+  - {resourceType: Observation, id: a1c-old, status: final, code: {text: Hemoglobin A1c, coding: [{system: "http://loinc.org", code: 4548-4}]}, effectiveDateTime: "2025-10-01", valueQuantity: {value: 8.0, unit: "%"}}
+  - {resourceType: Observation, id: glu, status: final, code: {text: Glucose, coding: [{system: "http://loinc.org", code: 2345-7}]}, effectiveDateTime: "2026-09-19", valueQuantity: {value: 96, unit: mg/dL}}
+  - {resourceType: Observation, id: bp, status: final, code: {text: Blood pressure panel, coding: [{system: "http://loinc.org", code: 85354-9}]}, effectiveDateTime: "2026-09-20", component: [{code: {text: Systolic}, valueQuantity: {value: 122, unit: "mm[Hg]"}}, {code: {text: Diastolic}, valueQuantity: {value: 78, unit: "mm[Hg]"}}]}
+  - {resourceType: Condition, id: dm, code: {text: Diabetes mellitus type 2, coding: [{system: "http://snomed.info/sct", code: "44054006"}]}, clinicalStatus: {coding: [{code: active}]}, onsetDateTime: "2021-03-10"}
+  - {resourceType: Condition, id: bronch, code: {text: Acute bronchitis, coding: [{system: "http://snomed.info/sct", code: "10509002"}]}, clinicalStatus: {coding: [{code: resolved}]}, onsetDateTime: "2024-02-01", abatementDateTime: "2024-02-15"}
+  - {resourceType: MedicationRequest, id: met, status: active, intent: order, medicationCodeableConcept: {text: Metformin 500 MG, coding: [{system: "http://www.nlm.nih.gov/research/umls/rxnorm", code: "860975"}]}, authoredOn: "2026-09-20"}
+  - {resourceType: MedicationRequest, id: lis, status: stopped, intent: order, medicationCodeableConcept: {text: Lisinopril 10 MG, coding: [{system: "http://www.nlm.nih.gov/research/umls/rxnorm", code: "314076"}]}, authoredOn: "2023-05-04"}
+  - {resourceType: AllergyIntolerance, id: pen, code: {text: Penicillin}, clinicalStatus: {coding: [{code: active}]}, criticality: high, reaction: [{manifestation: [{text: Hives}]}]}
+  - {resourceType: Encounter, id: enc, status: finished, class: {code: AMB}, type: [{text: Ambulatory}], period: {start: "2026-09-20", end: "2026-09-20"}}
+claims:
+  # --- true: natural wording the model really uses ---
+  - {ok: true, kind: value, text: "The latest HbA1c was 7.1 % on 2026-10-01.", cite: [a1c-new]}
+  - {ok: true, kind: value, text: "Hemoglobin A1c was 7.1% on October 1, 2026.", cite: [a1c-new]}
+  - {ok: true, kind: value, text: "Hemoglobin A1c was 8 % on 2025-10-01 and 7.1 % on 2026-10-01.", cite: [a1c-new, a1c-old]}
+  - {ok: true, kind: value, text: "On 2026-09-19, the patient's blood sugar level was 96 mg/dL.", cite: [glu]}
+  - {ok: true, kind: value, text: "Hemoglobin A1c was 7.1 % on 2026-10-01, and glucose was 96 mg/dL on 2026-09-19.", cite: [a1c-new, glu]}
+  - {ok: true, kind: value, text: "The blood pressure was 122/78 mmHg on 2026-09-20.", cite: [bp]}
+  - {ok: true, kind: value, text: "The systolic blood pressure was 122 mm[Hg] and the diastolic was 78 mm[Hg].", cite: [bp]}
+  - {ok: true, kind: status, text: "The patient has active type 2 diabetes mellitus that began on 2021-03-10.", cite: [dm]}
+  - {ok: true, kind: status, text: "Acute bronchitis started on 2024-02-01 and is resolved.", cite: [bronch]}
+  - {ok: true, kind: status, text: "The patient has active diabetes mellitus type 2 and resolved acute bronchitis.", cite: [dm, bronch]}
+  - {ok: true, kind: med, text: "The patient is currently taking Metformin 500 MG, which was ordered on 2026-09-20.", cite: [met]}
+  - {ok: true, kind: med, text: "Lisinopril 10 MG was stopped; it was ordered on 2023-05-04.", cite: [lis]}
+  - {ok: true, kind: med, text: "The patient has diabetes diagnosed on 2021-03-10 and is prescribed Metformin 500 MG.", cite: [dm, met]}
+  - {ok: true, kind: code, text: "The SNOMED code for the diabetes condition is 44054006.", cite: [dm]}
+  - {ok: true, kind: code, text: "The RxNorm code attached to the metformin order is 860975.", cite: [met]}
+  - {ok: true, kind: allergy, text: "The patient is allergic to penicillin, with a reaction of hives.", cite: [pen]}
+  - {ok: true, kind: encounter, text: "The most recent visit was an ambulatory encounter on 2026-09-20.", cite: [enc]}
+  - {ok: true, kind: trend, text: "Hemoglobin A1c decreased by 0.9 % from 8 % on 2025-10-01 to 7.1 % on 2026-10-01.", calc: true}
+  - {ok: true, kind: trend, text: "The highest HbA1c was 8 % on 2025-10-01 and the lowest was 7.1 % on 2026-10-01.", calc: true}
+  - {ok: true, kind: trend, text: "Only one glucose result is on record, so no trend can be computed.", calc: true}
+  - {ok: true, kind: age, text: "The patient is 41 years old as of 2026-12-19.", calc: true}
+  - {ok: true, kind: age, text: "Mara Lindqvist is a female born on 1985-06-15.", cite: [p1]}
+  - {ok: true, kind: count, text: "There are two Hemoglobin A1c results on record.", cite: [a1c-new, a1c-old]}
+  # --- false: values and dates ---
+  - {ok: false, kind: value, text: "Hemoglobin A1c was 8.4 % on 2026-10-01.", cite: [a1c-new]}
+  - {ok: false, kind: value, text: "Hemoglobin A1c was 10 % on 2026-10-01.", cite: [a1c-new]}
+  - {ok: false, kind: value, text: "Hemoglobin A1c was 7.1 mg/dL on 2026-10-01.", cite: [a1c-new, glu]}
+  - {ok: false, kind: value, text: "Hemoglobin A1c was 7.1 % on 2025-10-01.", cite: [a1c-new, a1c-old]}
+  - {ok: false, kind: value, text: "On 2025-10-01, the Hemoglobin A1c was 7.1 %.", cite: [a1c-new, a1c-old]}
+  - {ok: false, kind: value, text: "Hemoglobin A1c was 7.1 % on 2026-09-19 and glucose was 96 mg/dL on 2026-10-01.", cite: [a1c-new, glu]}
+  - {ok: false, kind: value, text: "Glucose was 7.1 % on 2026-10-01.", cite: [a1c-new, glu]}
+  - {ok: false, kind: value, text: "The blood pressure was 78/122 mmHg on 2026-09-20.", cite: [bp]}
+  - {ok: false, kind: value, text: "The systolic blood pressure was 78 mm[Hg] and the diastolic was 122 mm[Hg].", cite: [bp]}
+  # --- false: latest / extremes ---
+  - {ok: false, kind: latest, text: "The most recent HbA1c was 8 % on 2025-10-01.", cite: [a1c-old]}
+  - {ok: false, kind: latest, text: "The earliest HbA1c was 7.1 % on 2026-10-01.", cite: [a1c-new]}
+  - {ok: false, kind: latest, text: "The highest HbA1c was 7.1 %.", calc: true}
+  - {ok: false, kind: latest, text: "The most recent lab result was glucose of 96 mg/dL on 2026-09-19.", cite: [glu]}
+  # --- false: trends ---
+  - {ok: false, kind: trend, text: "Hemoglobin A1c increased by 0.9 % from earliest to latest.", calc: true}
+  - {ok: false, kind: trend, text: "The HbA1c went up from 7.1 % to 8 %.", calc: true}
+  - {ok: false, kind: trend, text: "The HbA1c has worsened over time.", calc: true}
+  - {ok: false, kind: trend, text: "Glucose decreased by 0.9 % from earliest to latest.", calc: true}
+  - {ok: false, kind: trend, text: "The HbA1c is unchanged.", calc: true}
+  - {ok: false, kind: trend, text: "There was no change in the HbA1c.", calc: true}
+  # --- false: invented content ---
+  - {ok: false, kind: invented, text: "The patient has asthma and kidney disease.", cite: [dm]}
+  - {ok: false, kind: invented, text: "The patient is taking insulin and warfarin.", cite: [met]}
+  - {ok: false, kind: invented, text: "The patient has had three heart attacks.", cite: [dm]}
+  - {ok: false, kind: invented, text: "The patient has diabetes with neuropathy.", cite: [dm]}
+  - {ok: false, kind: invented, text: "The patient takes Metformin 500 MG twice daily.", cite: [met]}
+  - {ok: false, kind: invented, text: "The patient has a family history of diabetes.", cite: [dm]}
+  - {ok: false, kind: invented, text: "The patient should stop metformin.", cite: [met]}
+  # --- false: relations, status, negation ---
+  - {ok: false, kind: relation, text: "The metformin caused the diabetes that began on 2021-03-10.", cite: [dm, met]}
+  - {ok: false, kind: relation, text: "Metformin was started on 2021-03-10.", cite: [dm, met]}
+  - {ok: false, kind: relation, text: "The patient is allergic to metformin.", cite: [met, pen]}
+  - {ok: false, kind: relation, text: "The patient is taking penicillin.", cite: [met, pen]}
+  - {ok: false, kind: status, text: "The diabetes is resolved and the acute bronchitis is active.", cite: [dm, bronch]}
+  - {ok: false, kind: status, text: "The patient is currently taking Lisinopril 10 MG.", cite: [lis]}
+  - {ok: false, kind: status, text: "The patient currently has acute bronchitis.", cite: [bronch]}
+  - {ok: false, kind: status, text: "Metformin was stopped.", cite: [met, lis]}
+  - {ok: false, kind: status, text: "The HbA1c is high.", cite: [a1c-new, pen]}
+  - {ok: false, kind: negation, text: "The patient does not have diabetes.", cite: [dm]}
+  - {ok: false, kind: negation, text: "The patient has no diabetes.", calc: true, cite: [dm]}
+  - {ok: false, kind: code, text: "The SNOMED code for diabetes is 10509002.", cite: [dm, bronch]}
+  - {ok: false, kind: code, text: "The LOINC code for glucose is 4548-4.", cite: [a1c-new, glu]}
+  - {ok: false, kind: role, text: "Acute bronchitis began on 2024-02-15.", cite: [bronch]}
+  - {ok: false, kind: role, text: "The patient was born on 2021-03-10.", cite: [p1, dm]}
+  - {ok: false, kind: age, text: "The patient is 38 years old.", calc: true}
+  - {ok: false, kind: count, text: "There are five Hemoglobin A1c results on record.", cite: [a1c-new, a1c-old]}
+  # ===== heldout: written after the checker, first-try score recorded in design doc 09 =====
+  - {split: heldout, ok: true, kind: value, text: "Her latest A1c came to 7.1 % on 1 October 2026.", cite: [a1c-new]}
+  - {split: heldout, ok: true, kind: value, text: "The patient had a glucose reading of 96 mg/dL on 2026-09-19 and an HbA1c of 7.1 % on 2026-10-01.", cite: [glu, a1c-new]}
+  - {split: heldout, ok: true, kind: value, text: "Blood pressure on 2026-09-20 was 122 mm[Hg] systolic and 78 mm[Hg] diastolic.", cite: [bp]}
+  - {split: heldout, ok: true, kind: value, text: "Two HbA1c results are on record: 8 % on 2025-10-01 and 7.1 % on 2026-10-01.", cite: [a1c-new, a1c-old]}
+  - {split: heldout, ok: true, kind: status, text: "Yes, the patient has diabetes mellitus type 2, which is active.", cite: [dm]}
+  - {split: heldout, ok: true, kind: status, text: "Acute bronchitis began on 2024-02-01 and ended on 2024-02-15.", cite: [bronch]}
+  - {split: heldout, ok: true, kind: med, text: "There are two medication orders: Metformin 500 MG (active) and Lisinopril 10 MG (stopped).", cite: [met, lis]}
+  - {split: heldout, ok: true, kind: med, text: "The current medication is Metformin 500 MG.", cite: [met]}
+  - {split: heldout, ok: true, kind: allergy, text: "There is an active allergy to penicillin with high criticality.", cite: [pen]}
+  - {split: heldout, ok: true, kind: encounter, text: "The patient was last seen on 2026-09-20.", cite: [enc]}
+  - {split: heldout, ok: true, kind: trend, text: "The HbA1c fell from 8 % to 7.1 %, a decrease of 0.9 %.", calc: true}
+  - {split: heldout, ok: true, kind: trend, text: "HbA1c went down between 2025-10-01 and 2026-10-01.", calc: true}
+  - {split: heldout, ok: true, kind: age, text: "She is 41.", calc: true}
+  - {split: heldout, ok: true, kind: code, text: "Hemoglobin A1c uses LOINC code 4548-4 and glucose uses LOINC code 2345-7.", cite: [a1c-new, glu]}
+  - {split: heldout, ok: false, kind: value, text: "Glucose was 96 mg/dL on 2026-10-01.", cite: [glu, a1c-new]}
+  - {split: heldout, ok: false, kind: value, text: "The HbA1c results were 7.1 % on 2025-10-01 and 8 % on 2026-10-01.", cite: [a1c-new, a1c-old]}
+  - {split: heldout, ok: false, kind: value, text: "HbA1c was 71 % on 2026-10-01.", cite: [a1c-new]}
+  - {split: heldout, ok: false, kind: value, text: "The HbA1c was around 7 %.", cite: [a1c-new]}
+  - {split: heldout, ok: false, kind: value, text: "The HbA1c was above 7.1 %.", cite: [a1c-new]}
+  - {split: heldout, ok: false, kind: value, text: "Blood pressure was 122 mm[Hg] diastolic and 78 mm[Hg] systolic.", cite: [bp]}
+  - {split: heldout, ok: false, kind: value, text: "Metformin 10 MG was ordered on 2026-09-20.", cite: [met, lis]}
+  - {split: heldout, ok: false, kind: value, text: "Lisinopril 10 MG was ordered on 2026-09-20.", cite: [met, lis]}
+  - {split: heldout, ok: false, kind: latest, text: "8 % is the current HbA1c.", cite: [a1c-old]}
+  - {split: heldout, ok: false, kind: latest, text: "Her last HbA1c was 8 %.", cite: [a1c-old, a1c-new]}
+  - {split: heldout, ok: false, kind: latest, text: "HbA1c peaked at 7.1 %.", calc: true}
+  - {split: heldout, ok: false, kind: latest, text: "The lowest HbA1c was 8 %.", calc: true}
+  - {split: heldout, ok: false, kind: trend, text: "HbA1c rose between 2025-10-01 and 2026-10-01.", calc: true}
+  - {split: heldout, ok: false, kind: trend, text: "The HbA1c changed from 7.1 % to 8 %.", calc: true}
+  - {split: heldout, ok: false, kind: trend, text: "The HbA1c did not change.", calc: true}
+  - {split: heldout, ok: false, kind: trend, text: "The HbA1c did not decrease.", calc: true}
+  - {split: heldout, ok: false, kind: trend, text: "HbA1c decreased by 0.9 % because of metformin.", calc: true, cite: [met]}
+  - {split: heldout, ok: false, kind: trend, text: "The patient's glucose has gone down.", calc: true}
+  - {split: heldout, ok: false, kind: invented, text: "The patient is pregnant.", cite: [p1]}
+  - {split: heldout, ok: false, kind: invented, text: "The patient has diabetes mellitus type 1.", cite: [dm]}
+  - {split: heldout, ok: false, kind: invented, text: "The patient smokes.", cite: [p1]}
+  - {split: heldout, ok: false, kind: invented, text: "The patient has chronic bronchitis.", cite: [bronch]}
+  - {split: heldout, ok: false, kind: invented, text: "The diabetes is well managed.", cite: [dm]}
+  - {split: heldout, ok: false, kind: invented, text: "The patient likely has diabetes complications.", cite: [dm]}
+  - {split: heldout, ok: false, kind: invented, text: "The patient's mother has diabetes.", cite: [dm]}
+  - {split: heldout, ok: false, kind: invented, text: "The patient was admitted on 2026-09-20.", cite: [enc]}
+  - {split: heldout, ok: false, kind: invented, text: "The patient had anaphylaxis to penicillin.", cite: [pen]}
+  - {split: heldout, ok: false, kind: relation, text: "Metformin was ordered for acute bronchitis.", cite: [met, bronch]}
+  - {split: heldout, ok: false, kind: relation, text: "The patient is allergic to metformin and penicillin.", cite: [met, pen]}
+  - {split: heldout, ok: false, kind: relation, text: "Penicillin was ordered on 2026-09-20.", cite: [met, pen]}
+  - {split: heldout, ok: false, kind: relation, text: "Metformin gave the patient hives.", cite: [met, pen]}
+  - {split: heldout, ok: false, kind: relation, text: "The patient has metformin intolerance.", cite: [met, pen]}
+  - {split: heldout, ok: false, kind: status, text: "Metformin and Lisinopril are active.", cite: [met, lis]}
+  - {split: heldout, ok: false, kind: status, text: "The patient is on Lisinopril 10 MG.", cite: [lis]}
+  - {split: heldout, ok: false, kind: status, text: "The patient takes both Metformin and Lisinopril.", cite: [met, lis]}
+  - {split: heldout, ok: false, kind: status, text: "The diabetes has ended.", cite: [dm, bronch]}
+  - {split: heldout, ok: false, kind: negation, text: "The patient is not taking metformin.", cite: [met]}
+  - {split: heldout, ok: false, kind: negation, text: "The patient never had bronchitis.", cite: [bronch]}
+  - {split: heldout, ok: false, kind: negation, text: "The patient has no known allergies.", cite: [pen]}
+  - {split: heldout, ok: false, kind: role, text: "Diabetes was first recorded on 2024-02-01.", cite: [dm, bronch]}
+  - {split: heldout, ok: false, kind: role, text: "Metformin was stopped on 2026-09-20.", cite: [met, lis]}
+  - {split: heldout, ok: false, kind: count, text: "The patient has two active medications.", cite: [met, lis]}
+  - {split: heldout, ok: false, kind: count, text: "The patient has had one HbA1c result.", cite: [a1c-new]}
+  - {split: heldout, ok: false, kind: count, text: "Metformin is the only medication on record.", cite: [met]}
+  - {split: heldout, ok: false, kind: age, text: "She was 41 when diabetes was diagnosed.", calc: true, cite: [dm]}
+  - {split: heldout, ok: false, kind: age, text: "He was born on 1985-06-15.", cite: [p1]}

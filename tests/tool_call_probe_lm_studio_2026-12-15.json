@@ -1,0 +1,45 @@
+{
+  "generated_at": "2026-12-15T18:25:54.367668+00:00",
+  "trials_per_prompt": 5,
+  "prompt_count": 10,
+  "temperature": 0.0,
+  "backends": [
+    {
+      "label": "lm_studio",
+      "base_url": "http://127.0.0.1:1234/v1",
+      "model": "medgemma-2-e4b-it",
+      "backend": "lm_studio",
+      "trials_per_prompt": 5,
+      "prompt_count": 10,
+      "total_calls": 50,
+      "counts": {
+        "structured": 50,
+        "structured_valid": 50,
+        "text_fallback": 0,
+        "text_fallback_valid": 0,
+        "unparseable": 0,
+        "schema_invalid": 0,
+        "expected_match": 50,
+        "parse_errors": 0
+      },
+      "percentages": {
+        "structured_any": 100.0,
+        "structured_valid": 100.0,
+        "text_fallback": 0.0,
+        "unparseable": 0.0,
+        "valid_with_fallback": 100.0
+      },
+      "median_latency_ms": 2797,
+      "requires_fallback_parser": false,
+      "supported_with_fallback": true,
+      "errors": []
+    }
+  ],
+  "gate": {
+    "min_structured_valid_pct_without_fallback": 80.0,
+    "backend_count": 1,
+    "requires_two_backends": false,
+    "any_backend_requires_fallback_parser": false,
+    "any_backend_unsupported": false
+  }
+}

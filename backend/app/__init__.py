@@ -1,0 +1,1 @@
+"""MedNav backend application package."""

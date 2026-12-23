@@ -1,0 +1,59 @@
+{
+  "generated_for": "SDLC Phase 5 - performance observation",
+  "environment": {
+    "cpu": "AMD Ryzen 5 2600",
+    "gpu": "GTX 1080",
+    "llm": "LM Studio medgemma-2-e4b-it (Unsloth UD-Q4_K_XL)",
+    "fhirm": "HAPI FHIR R4 9.0.0 via Maven, H2 in-memory",
+    "database": "PostgreSQL 18.6 local"
+  },
+  "e2e_query_latency": {
+    "count": 28,
+    "min_ms": 16984,
+    "median_ms": 41214,
+    "p95_ms": 122791,
+    "max_ms": 206574,
+    "mean_ms": 55518
+  },
+  "e2e_latency_by_persona": {
+    "clinician": {
+      "count": 8,
+      "min_ms": 27513,
+      "median_ms": 41214,
+      "p95_ms": 113803,
+      "max_ms": 113803,
+      "mean_ms": 49806
+    },
+    "education": {
+      "count": 6,
+      "min_ms": 16984,
+      "median_ms": 29175,
+      "p95_ms": 95960,
+      "max_ms": 95960,
+      "mean_ms": 39253
+    },
+    "researcher": {
+      "count": 7,
+      "min_ms": 25122,
+      "median_ms": 34652,
+      "p95_ms": 206574,
+      "max_ms": 206574,
+      "mean_ms": 75348
+    },
+    "developer": {
+      "count": 7,
+      "min_ms": 21969,
+      "median_ms": 61123,
+      "p95_ms": 88685,
+      "max_ms": 88685,
+      "mean_ms": 56159
+    }
+  },
+  "tool_call_probe": {
+    "median_latency_ms": 2797,
+    "structured_valid_pct": 100.0,
+    "total_calls": 50
+  },
+  "context_ceiling_tokens": 3000,
+  "notes": "Median 41.2s is within the NFR-3 'typically under 60-90s' target; p95 122.8s and max 206.6s on multi-resource/reasoning-heavy queries exceed it. Optimization options: higher-quality quant, shorter prompts, reduced max_tokens, or parallel retrieval. Tool-call probe median 2.8s per call."
+}

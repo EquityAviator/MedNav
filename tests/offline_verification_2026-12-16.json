@@ -1,0 +1,16 @@
+{
+  "generated_at": "2026-12-15T20:27:10.301773+00:00",
+  "query": "What was the latest HbA1c and its date?",
+  "answer_state": "grounded",
+  "query_error": null,
+  "duration_ms": 51790,
+  "mednav_pids": [
+    "10072",
+    "19524",
+    "7564"
+  ],
+  "samples": 136,
+  "external_config_urls": [],
+  "non_loopback_connections": [],
+  "verdict": "PASS"
+}

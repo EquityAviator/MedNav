@@ -1,0 +1,24 @@
+# MedNav – local HAPI FHIR R4 (embedded H2, no separate database container).
+# The LLM server is intentionally NOT in Docker so the user can pick any
+# OpenAI-compatible local server (LM Studio, Ollama, vLLM, llama.cpp, ...).
+#
+# Persistence: H2 is file-based under /data, backed by the named volume
+# hapi_data. Delete the volume to reset; Synthea data survives container
+# recreate. Exact image settings are verified in P0-3.
+
+services:
+  hapi-fhir:
+    image: hapiproject/hapi:latest
+    container_name: mednav-hapi-fhir
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:h2:file:/data/hapi
+      SPRING_DATASOURCE_USERNAME: sa
+      SPRING_DATASOURCE_PASSWORD: ""
+    volumes:
+      - hapi_data:/data
+    restart: unless-stopped
+
+volumes:
+  hapi_data:

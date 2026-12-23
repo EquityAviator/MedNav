@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 84" fill="none">
+  <!-- Record store: stacked chart folders with a pulse on the front sheet -->
+  <rect x="24" y="8" width="50" height="58" rx="6" fill="#C2D2D3"/>
+  <rect x="17" y="14" width="50" height="58" rx="6" fill="#7BC3B9"/>
+  <rect x="10" y="20" width="50" height="58" rx="6" fill="#fff" stroke="#194743" stroke-width="4"/>
+  <path d="M20 34h18M20 43h28" stroke="#82999D" stroke-width="4" stroke-linecap="round"/>
+  <path d="M19 61h8l4-8 7 15 5-10 3 3h5" stroke="#2F8A81" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

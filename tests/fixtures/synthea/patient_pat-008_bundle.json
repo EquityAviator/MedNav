@@ -1,0 +1,115 @@
+{
+  "resourceType": "Bundle",
+  "type": "transaction",
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:synthetic-patient-pat-008",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "pat-008",
+        "identifier": [
+          {
+            "system": "http://mednav.local/mrn",
+            "value": "MRN-008",
+            "type": {
+              "coding": [
+                {
+                  "code": "MR"
+                }
+              ]
+            }
+          }
+        ],
+        "name": [
+          {
+            "given": [
+              "Maya"
+            ],
+            "family": "Child"
+          }
+        ],
+        "gender": "female",
+        "birthDate": "2018-03-04"
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Patient/pat-008"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:synthetic-observation-obs-008-weight",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "obs-008-weight",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "29463-7",
+              "display": "Body weight"
+            }
+          ],
+          "text": "Body weight"
+        },
+        "subject": {
+          "reference": "Patient/pat-008"
+        },
+        "effectiveDateTime": "2026-06-01T08:00:00Z",
+        "valueQuantity": {
+          "value": 22.1,
+          "unit": "kg",
+          "system": "http://unitsofmeasure.org",
+          "code": "kg"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Observation/obs-008-weight"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:synthetic-condition-cond-008-asthma",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "cond-008-asthma",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "195967001",
+              "display": "Asthma"
+            }
+          ],
+          "text": "Asthma"
+        },
+        "subject": {
+          "reference": "Patient/pat-008"
+        },
+        "onsetDateTime": "2024-05-01"
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Condition/cond-008-asthma"
+      }
+    }
+  ]
+}

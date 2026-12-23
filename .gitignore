@@ -1,0 +1,51 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# --- Node / Next.js ---
+node_modules/
+frontend/.next/
+frontend/out/
+frontend/next-env.d.ts
+*.tsbuildinfo
+
+# --- Local env & secrets ---
+.env
+.env.local
+.env.*.local
+frontend/.env.local
+
+# --- Local runtime data ---
+data/
+*.db
+*.sqlite
+*.sqlite3
+*.log
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# --- Agent scratch (keep ADRs and archive tracked) ---
+.agent/scratch/
+
+# --- Archives ---
+*.zip
+
+# --- Raw test evidence ---
+# Raw per-query logs stay local. Summaries are tracked on purpose: git add -f <file>
+test_results/
+
+# --- Local assistant notes ---
+.workbuddy-ai/
+
+# --- Early UI prototype (kept locally only) ---
+prototype/

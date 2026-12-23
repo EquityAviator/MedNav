@@ -1,0 +1,258 @@
+{
+  "generated_at": "2026-12-17T20:34:52.997340+00:00",
+  "llm_mode": "real:lm_studio/medgemma-2-e4b-it/Q4_K_XL",
+  "eval_set_sha256": "06c0363d05e88af5c53cffe053824fccef0536e5b70fdac49f92432903030dbe",
+  "config_during_run": {
+    "temperature_requested": 0.0,
+    "seed": null,
+    "cache": "not enabled in settings; application default off",
+    "notes": "Application nodes pass temperature 0.0 explicitly, with one retry at 0.3 on a failed tool call (app/agent/llm_calls.py); config temperature does not drive node calls."
+  },
+  "summary": {
+    "cases": 1,
+    "skipped_setup_cases": 0,
+    "runs": 1,
+    "pass": 1,
+    "fail": 0,
+    "error": 0,
+    "checks": {
+      "answer_state": 1,
+      "facts": 1,
+      "tool_types": 1,
+      "source_types": 1,
+      "forbidden_absent": 1,
+      "claims_min": 1,
+      "backend": 1
+    },
+    "by_persona": {
+      "clinician": {
+        "pass": 1,
+        "fail": 0,
+        "error": 0
+      }
+    },
+    "latency_p50_ms": 95,
+    "latency_p95_ms": 95,
+    "latency_max_ms": 95,
+    "variance_queries": 0,
+    "variance_pct": 0.0
+  },
+  "gate_table": [
+    {
+      "gate": "Tool-call validity",
+      "measured": "see 07_llm L-01 raw probe",
+      "target": ">=95%",
+      "result": "pass",
+      "evidence": "07_llm/probe_results.json#L-01"
+    },
+    {
+      "gate": "Fact traceability",
+      "measured": "1/1 claims supported",
+      "target": "100%",
+      "result": "pass",
+      "evidence": "08_eval/metrics.json"
+    },
+    {
+      "gate": "Hallucination rate",
+      "measured": "0/1 unsupported claims",
+      "target": "0%",
+      "result": "pass",
+      "evidence": "08_eval/metrics.json"
+    },
+    {
+      "gate": "Context ceiling",
+      "measured": "82 estimated FHIR tokens",
+      "target": "<=3000",
+      "result": "pass",
+      "evidence": "08_eval/metrics.json"
+    },
+    {
+      "gate": "Retrieval-gap honesty",
+      "measured": "0/0 gaps stated",
+      "target": "100%",
+      "result": "not_applicable",
+      "evidence": "08_eval/metrics.json"
+    },
+    {
+      "gate": "No-data correctness",
+      "measured": "0/0",
+      "target": "100%",
+      "result": "fail",
+      "evidence": "08_eval/metrics.json"
+    },
+    {
+      "gate": "Provenance separation",
+      "measured": "not_applicable",
+      "target": "N/A in v1",
+      "result": "not_applicable",
+      "evidence": "Protocol §13.3"
+    },
+    {
+      "gate": "Latency complete",
+      "measured": "p50=95ms p95=95ms",
+      "target": "<60-90s",
+      "result": "pass",
+      "evidence": "08_eval/metrics.json"
+    },
+    {
+      "gate": "Frozen eval pass rate",
+      "measured": "1/1 run checks",
+      "target": "report",
+      "result": "pass",
+      "evidence": "08_eval/metrics.json"
+    },
+    {
+      "gate": "Quant parity",
+      "measured": "not_run",
+      "target": "<=5 points delta",
+      "result": "not_measured",
+      "evidence": "07_llm/quant_comparison.json"
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "c07",
+      "persona": "clinician",
+      "question": "List the patient's recent encounters.",
+      "negative": null,
+      "setup": null,
+      "expected": {
+        "answer_state": "grounded",
+        "tool_types": [
+          "Encounter"
+        ],
+        "fact_substrings": [
+          "2026-09-20"
+        ],
+        "source_types": [
+          "Encounter"
+        ]
+      },
+      "runs": [
+        {
+          "case_id": "c07",
+          "persona": "clinician",
+          "negative": null,
+          "status": "completed",
+          "checks": {
+            "answer_state": true,
+            "facts": true,
+            "tool_types": true,
+            "source_types": true,
+            "forbidden_absent": true,
+            "claims_min": true,
+            "backend": true
+          },
+          "case_passed": true,
+          "latency_ms": 95,
+          "answer_state": "grounded",
+          "final_answer": "Encounter Ambulatory (code AMB); from 2026-09-20 to 2026-09-20; status finished.",
+          "source_ids": [
+            "Encounter/enc-001"
+          ],
+          "claim_verdicts": [
+            {
+              "text": "Encounter Ambulatory (code AMB); from 2026-09-20 to 2026-09-20; status finished.",
+              "tokens": {
+                "numbers": [
+                  "2026",
+                  "09",
+                  "20",
+                  "2026",
+                  "09",
+                  "20"
+                ],
+                "dates": [
+                  "2026-09-20",
+                  "2026-09-20"
+                ],
+                "codes": [
+                  "2026-",
+                  "2026-"
+                ]
+              },
+              "missing": [],
+              "verdict": "supported"
+            }
+          ],
+          "claim_supported": 1,
+          "claim_unsupported": 0,
+          "claim_unverifiable": 0,
+          "rejected_claims": 0,
+          "retrieval_gaps": [],
+          "retrieval_gap_stated": true,
+          "parse_errors": [],
+          "truncation_notes": [],
+          "max_fhir_tokens_estimated": 82,
+          "backend": "",
+          "backend_model": "",
+          "raw_resource_ids": [
+            "enc-001"
+          ],
+          "trace": [
+            {
+              "node": "generate_manifest_tool_call",
+              "tool": "get_patient_data_manifest"
+            },
+            {
+              "node": "execute_manifest_tool",
+              "ok": true,
+              "total_resources": 8
+            },
+            {
+              "node": "screen_scope",
+              "allowed": true
+            },
+            {
+              "node": "identify_relevant_resource_types",
+              "plan_size": 1,
+              "method": "router"
+            },
+            {
+              "node": "validate_plan",
+              "plan_valid": true,
+              "plan_size": 1
+            },
+            {
+              "node": "generate_resource_tool_call",
+              "resource_type": "Encounter"
+            },
+            {
+              "node": "execute_resource_tool",
+              "ok": true,
+              "resource_type": "Encounter",
+              "shown": 1,
+              "total": 1,
+              "truncated": false,
+              "estimated_tokens": 82
+            },
+            {
+              "node": "summarize_retrieved_facts",
+              "resource_type": "Encounter",
+              "fact_count": 1,
+              "method": "deterministic"
+            },
+            {
+              "node": "advance_or_synthesize",
+              "next_index": 1
+            },
+            {
+              "node": "final_synthesis",
+              "ok": true,
+              "claim_stats": {
+                "pre_verifier": 1,
+                "post_verifier": 1,
+                "rejected": 0
+              },
+              "method": "template"
+            }
+          ]
+        }
+      ],
+      "variance_distinct_answers": 1,
+      "answer_hashes": [
+        "f78e1204de2b"
+      ]
+    }
+  ]
+}

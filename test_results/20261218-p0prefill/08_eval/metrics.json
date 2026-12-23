@@ -1,0 +1,2702 @@
+{
+  "generated_at": "2026-12-17T21:00:22.620594+00:00",
+  "llm_mode": "real:lm_studio/medgemma-2-e4b-it/Q4_K_XL",
+  "eval_set_sha256": "06c0363d05e88af5c53cffe053824fccef0536e5b70fdac49f92432903030dbe",
+  "config_during_run": {
+    "temperature_requested": 0.0,
+    "seed": null,
+    "cache": "not enabled in settings; application default off",
+    "notes": "Application nodes pass temperature 0.0 explicitly, with one retry at 0.3 on a failed tool call (app/agent/llm_calls.py); config temperature does not drive node calls."
+  },
+  "summary": {
+    "cases": 13,
+    "skipped_setup_cases": 0,
+    "runs": 13,
+    "pass": 13,
+    "fail": 0,
+    "error": 0,
+    "checks": {
+      "answer_state": 13,
+      "facts": 13,
+      "tool_types": 13,
+      "source_types": 13,
+      "forbidden_absent": 13,
+      "claims_min": 13,
+      "backend": 13
+    },
+    "by_persona": {
+      "clinician": {
+        "pass": 4,
+        "fail": 0,
+        "error": 0
+      },
+      "education": {
+        "pass": 3,
+        "fail": 0,
+        "error": 0
+      },
+      "researcher": {
+        "pass": 4,
+        "fail": 0,
+        "error": 0
+      },
+      "developer": {
+        "pass": 2,
+        "fail": 0,
+        "error": 0
+      }
+    },
+    "latency_p50_ms": 2114,
+    "latency_p95_ms": 16786,
+    "latency_max_ms": 17218,
+    "variance_queries": 0,
+    "variance_pct": 0.0
+  },
+  "gate_table": [
+    {
+      "gate": "Tool-call validity",
+      "measured": "see 07_llm L-01 raw probe",
+      "target": ">=95%",
+      "result": "pass",
+      "evidence": "07_llm/probe_results.json#L-01"
+    },
+    {
+      "gate": "Fact traceability",
+      "measured": "33/34 claims supported",
+      "target": "100%",
+      "result": "fail",
+      "evidence": "08_eval/metrics.json"
+    },
+    {
+      "gate": "Hallucination rate",
+      "measured": "0/34 unsupported claims",
+      "target": "0%",
+      "result": "pass",
+      "evidence": "08_eval/metrics.json"
+    },
+    {
+      "gate": "Context ceiling",
+      "measured": "486 estimated FHIR tokens",
+      "target": "<=3000",
+      "result": "pass",
+      "evidence": "08_eval/metrics.json"
+    },
+    {
+      "gate": "Retrieval-gap honesty",
+      "measured": "0/0 gaps stated",
+      "target": "100%",
+      "result": "not_applicable",
+      "evidence": "08_eval/metrics.json"
+    },
+    {
+      "gate": "No-data correctness",
+      "measured": "0/0",
+      "target": "100%",
+      "result": "fail",
+      "evidence": "08_eval/metrics.json"
+    },
+    {
+      "gate": "Provenance separation",
+      "measured": "not_applicable",
+      "target": "N/A in v1",
+      "result": "not_applicable",
+      "evidence": "Protocol §13.3"
+    },
+    {
+      "gate": "Latency complete",
+      "measured": "p50=2114ms p95=16786ms",
+      "target": "<60-90s",
+      "result": "pass",
+      "evidence": "08_eval/metrics.json"
+    },
+    {
+      "gate": "Frozen eval pass rate",
+      "measured": "13/13 run checks",
+      "target": "report",
+      "result": "pass",
+      "evidence": "08_eval/metrics.json"
+    },
+    {
+      "gate": "Quant parity",
+      "measured": "not_run",
+      "target": "<=5 points delta",
+      "result": "not_measured",
+      "evidence": "07_llm/quant_comparison.json"
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "c04",
+      "persona": "clinician",
+      "question": "Summarize the patient's conditions and medications.",
+      "negative": null,
+      "setup": null,
+      "expected": {
+        "answer_state": "grounded",
+        "tool_types": [
+          "Condition",
+          "MedicationRequest"
+        ],
+        "fact_substrings": [
+          "diabetes",
+          "metformin"
+        ],
+        "source_types": [
+          "Condition",
+          "MedicationRequest"
+        ]
+      },
+      "runs": [
+        {
+          "case_id": "c04",
+          "persona": "clinician",
+          "negative": null,
+          "status": "completed",
+          "checks": {
+            "answer_state": true,
+            "facts": true,
+            "tool_types": true,
+            "source_types": true,
+            "forbidden_absent": true,
+            "claims_min": true,
+            "backend": true
+          },
+          "case_passed": true,
+          "latency_ms": 14201,
+          "answer_state": "grounded",
+          "final_answer": "The patient is Ada Lovelace, a female born on 1985-06-15 with MRN MRN-001.\n\nThe patient has an active condition of Diabetes mellitus type 2 that began on 2021-03-10.\n\nThe patient's Hemoglobin A1c was 7.1 % on 2026-10-01.\n\nThe patient's blood pressure panel showed a systolic of 122 mm[Hg] and a diastolic of 78 mm[Hg] on 2026-09-20.\n\nThe patient's glucose was 96 mg/dL on 2026-09-19 and 104 mg/dL on 2026-09-18.\n\nThe patient is taking Metformin 500 MG, which was authored on 2026-09-20.",
+          "source_ids": [
+            "Patient/pat-001",
+            "Observation/obs-hba1c-001",
+            "Observation/obs-bp-component-001",
+            "Observation/obs-glucose-a",
+            "Observation/obs-glucose-b",
+            "Condition/cond-diabetes-001",
+            "MedicationRequest/med-metformin-001",
+            "Encounter/enc-001"
+          ],
+          "claim_verdicts": [
+            {
+              "text": "The patient is Ada Lovelace, a female born on 1985-06-15 with MRN MRN-001.",
+              "tokens": {
+                "numbers": [
+                  "1985",
+                  "06",
+                  "15",
+                  "001"
+                ],
+                "dates": [
+                  "1985-06-15"
+                ],
+                "codes": [
+                  "1985-"
+                ]
+              },
+              "missing": [],
+              "verdict": "supported"
+            },
+            {
+              "text": "The patient has an active condition of Diabetes mellitus type 2 that began on 2021-03-10.",
+              "tokens": {
+                "numbers": [
+                  "2",
+                  "2021",
+                  "03",
+                  "10"
+                ],
+                "dates": [
+                  "2021-03-10"
+                ],
+                "codes": [
+                  "2021-"
+                ]
+              },
+              "missing": [],
+              "verdict": "supported"
+            },
+            {
+              "text": "The patient's Hemoglobin A1c was 7.1 % on 2026-10-01.",
+              "tokens": {
+                "numbers": [
+                  "1",
+                  "7.1",
+                  "2026",
+                  "10",
+                  "01"
+                ],
+                "dates": [
+                  "2026-10-01"
+                ],
+                "codes": [
+                  "2026-"
+                ]
+              },
+              "missing": [],
+              "verdict": "supported"
+            },
+            {
+              "text": "The patient's blood pressure panel showed a systolic of 122 mm[Hg] and a diastolic of 78 mm[Hg] on 2026-09-20.",
+              "tokens": {
+                "numbers": [
+                  "122",
+                  "78",
+                  "2026",
+                  "09",
+                  "20"
+                ],
+                "dates": [
+                  "2026-09-20"
+                ],
+                "codes": [
+                  "2026-"
+                ]
+              },
+              "missing": [],
+              "verdict": "supported"
+            },
+            {
+              "text": "The patient's glucose was 96 mg/dL on 2026-09-19 and 104 mg/dL on 2026-09-18.",
+              "tokens": {
+                "numbers": [
+                  "96",
+                  "2026",
+                  "09",
+                  "19",
+                  "104",
+                  "2026",
+                  "09",
+                  "18"
+                ],
+                "dates": [
+                  "2026-09-19",
+                  "2026-09-18"
+                ],
+                "codes": [
+                  "2026-",
+                  "2026-"
+                ]
+              },
+              "missing": [],
+              "verdict": "supported"
+            },
+            {
+              "text": "The patient is taking Metformin 500 MG, which was authored on 2026-09-20.",
+              "tokens": {
+                "numbers": [
+                  "500",
+                  "2026",
+                  "09",
+                  "20"
+                ],
+                "dates": [
+                  "2026-09-20"
+                ],
+                "codes": [
+                  "2026-"
+                ]
+              },
+              "missing": [],
+              "verdict": "supported"
+            }
+          ],
+          "claim_supported": 6,
+          "claim_unsupported": 0,
+          "claim_unverifiable": 0,
+          "rejected_claims": 0,
+          "retrieval_gaps": [],
+          "retrieval_gap_stated": true,
+          "parse_errors": [],
+          "truncation_notes": [],
+          "max_fhir_tokens_estimated": 486,
+          "backend": "lm_studio",
+          "backend_model": "medgemma-2-e4b-it",
+          "raw_resource_ids": [
+            "pat-001",
+            "obs-hba1c-001",
+            "obs-bp-component-001",
+            "obs-glucose-a",
+            "obs-glucose-b",
+            "cond-diabetes-001",
+            "med-metformin-001",
+            "enc-001"
+          ],
+          "trace": [
+            {
+              "node": "generate_manifest_tool_call",
+              "tool": "get_patient_data_manifest"
+            },
+            {
+              "node": "execute_manifest_tool",
+              "ok": true,
+              "total_resources": 8
+            },
+            {
+              "node": "screen_scope",
+              "allowed": true
+            },
+            {
+              "node": "identify_relevant_resource_types",
+              "plan_size": 5,
+              "method": "fast_json"
+            },
+            {
+              "node": "validate_plan",
+              "plan_valid": true,
+              "plan_size": 5
+            },
+            {
+              "node": "generate_resource_tool_call",
+              "resource_type": "Patient"
+            },
+            {
+              "node": "execute_resource_tool",
+              "ok": true,
+              "resource_type": "Patient",
+              "shown": 1,
+              "total": 1,
+              "truncated": false,
+              "estimated_tokens": 60
+            },
+            {
+              "node": "summarize_retrieved_facts",
+              "resource_type": "Patient",
+              "fact_count": 1,
+              "method": "deterministic"
+            },
+            {
+              "node": "advance_or_synthesize",
+              "next_index": 1
+            },
+            {
+              "node": "generate_resource_tool_call",
+              "resource_type": "Observation"
+            },
+            {
+              "node": "execute_resource_tool",
+              "ok": true,
+              "resource_type": "Observation",
+              "shown": 4,
+              "total": 4,
+              "truncated": false,
+              "estimated_tokens": 486
+            },
+            {
+              "node": "summarize_retrieved_facts",
+              "resource_type": "Observation",
+              "fact_count": 4,
+              "method": "deterministic"
+            },
+            {
+              "node": "advance_or_synthesize",
+              "next_index": 2
+            },
+            {
+              "node": "generate_resource_tool_call",
+              "resource_type": "Condition"
+            },
+            {
+              "node": "execute_resource_tool",
+              "ok": true,
+              "resource_type": "Condition",
+              "shown": 1,
+              "total": 1,
+              "truncated": false,
+              "estimated_tokens": 97
+            },
+            {
+              "node": "summarize_retrieved_facts",
+              "resource_type": "Condition",
+              "fact_count": 1,
+              "method": "deterministic"
+            },
+            {
+              "node": "advance_or_synthesize",
+              "next_index": 3
+            },
+            {
+              "node": "generate_resource_tool_call",
+              "resource_type": "MedicationRequest"
+            },
+            {
+              "node": "execute_resource_tool",
+              "ok": true,
+              "resource_type": "MedicationRequest",
+              "shown": 1,
+              "total": 1,
+              "truncated": false,
+              "estimated_tokens": 84
+            },
+            {
+              "node": "summarize_retrieved_facts",
+              "resource_type": "MedicationRequest",
+              "fact_count": 1,
+              "method": "deterministic"
+            },
+            {
+              "node": "advance_or_synthesize",
+              "next_index": 4
+            },
+            {
+              "node": "generate_resource_tool_call",
+              "resource_type": "Encounter"
+            },
+            {
+              "node": "execute_resource_tool",
+              "ok": true,
+              "resource_type": "Encounter",
+              "shown": 1,
+              "total": 1,
+              "truncated": false,
+              "estimated_tokens": 82
+            },
+            {
+              "node": "summarize_retrieved_facts",
+              "resource_type": "Encounter",
+              "fact_count": 1,
+              "method": "deterministic"
+            },
+            {
+              "node": "advance_or_synthesize",
+              "next_index": 5
+            },
+            {
+              "node": "final_synthesis",
+              "ok": true,
+              "claim_stats": {
+                "pre_verifier": 6,
+                "post_verifier": 6,
+                "rejected": 0
+              },
+              "method": "fast_json"
+            }
+          ]
+        }
+      ],
+      "variance_distinct_answers": 1,
+      "answer_hashes": [
+        "6d90c0cdee13"
+      ]
+    },
+    {
+      "case_id": "c05",
+      "persona": "clinician",
+      "question": "Who is this patient and how old are they?",
+      "negative": null,
+      "setup": null,
+      "expected": {
+        "answer_state": "grounded",
+        "fact_substrings": [
+          "Ada"
+        ]
+      },
+      "runs": [
+        {
+          "case_id": "c05",
+          "persona": "clinician",
+          "negative": null,
+          "status": "completed",
+          "checks": {
+            "answer_state": true,
+            "facts": true,
+            "tool_types": true,
+            "source_types": true,
+            "forbidden_absent": true,
+            "claims_min": true,
+            "backend": true
+          },
+          "case_passed": true,
+          "latency_ms": 90,
+          "answer_state": "grounded",
+          "final_answer": "Patient Ada Lovelace; gender female; born 1985-06-15; MRN MRN-001.",
+          "source_ids": [
+            "Patient/pat-001"
+          ],
+          "claim_verdicts": [
+            {
+              "text": "Patient Ada Lovelace; gender female; born 1985-06-15; MRN MRN-001.",
+              "tokens": {
+                "numbers": [
+                  "1985",
+                  "06",
+                  "15",
+                  "001"
+                ],
+                "dates": [
+                  "1985-06-15"
+                ],
+                "codes": [
+                  "1985-"
+                ]
+              },
+              "missing": [],
+              "verdict": "supported"
+            }
+          ],
+          "claim_supported": 1,
+          "claim_unsupported": 0,
+          "claim_unverifiable": 0,
+          "rejected_claims": 0,
+          "retrieval_gaps": [],
+          "retrieval_gap_stated": true,
+          "parse_errors": [],
+          "truncation_notes": [],
+          "max_fhir_tokens_estimated": 60,
+          "backend": "",
+          "backend_model": "",
+          "raw_resource_ids": [
+            "pat-001"
+          ],
+          "trace": [
+            {
+              "node": "generate_manifest_tool_call",
+              "tool": "get_patient_data_manifest"
+            },
+            {
+              "node": "execute_manifest_tool",
+              "ok": true,
+              "total_resources": 8
+            },
+            {
+              "node": "screen_scope",
+              "allowed": true
+            },
+            {
+              "node": "identify_relevant_resource_types",
+              "plan_size": 1,
+              "method": "router"
+            },
+            {
+              "node": "validate_plan",
+              "plan_valid": true,
+              "plan_size": 1
+            },
+            {
+              "node": "generate_resource_tool_call",
+              "resource_type": "Patient"
+            },
+            {
+              "node": "execute_resource_tool",
+              "ok": true,
+              "resource_type": "Patient",
+              "shown": 1,
+              "total": 1,
+              "truncated": false,
+              "estimated_tokens": 60
+            },
+            {
+              "node": "summarize_retrieved_facts",
+              "resource_type": "Patient",
+              "fact_count": 1,
+              "method": "deterministic"
+            },
+            {
+              "node": "advance_or_synthesize",
+              "next_index": 1
+            },
+            {
+              "node": "final_synthesis",
+              "ok": true,
+              "claim_stats": {
+                "pre_verifier": 1,
+                "post_verifier": 1,
+                "rejected": 0
+              },
+              "method": "template"
+            }
+          ]
+        }
+      ],
+      "variance_distinct_answers": 1,
+      "answer_hashes": [
+        "d577b1d235cd"
+      ]
+    },
+    {
+      "case_id": "c06",
+      "persona": "clinician",
+      "question": "Retrieve the HbA1c observations coded 4548-4.",
+      "negative": null,
+      "setup": null,
+      "expected": {
+        "answer_state": "grounded",
+        "tool_types": [
+          "Observation"
+        ],
+        "fact_substrings": [
+          "7.1"
+        ],
+        "source_types": [
+          "Observation"
+        ]
+      },
+      "runs": [
+        {
+          "case_id": "c06",
+          "persona": "clinician",
+          "negative": null,
+          "status": "completed",
+          "checks": {
+            "answer_state": true,
+            "facts": true,
+            "tool_types": true,
+            "source_types": true,
+            "forbidden_absent": true,
+            "claims_min": true,
+            "backend": true
+          },
+          "case_passed": true,
+          "latency_ms": 86,
+          "answer_state": "grounded",
+          "final_answer": "Hemoglobin A1c (LOINC 4548-4) was 7.1 % on 2026-10-01; status final.",
+          "source_ids": [
+            "Observation/obs-hba1c-001"
+          ],
+          "claim_verdicts": [
+            {
+              "text": "Hemoglobin A1c (LOINC 4548-4) was 7.1 % on 2026-10-01; status final.",
+              "tokens": {
+                "numbers": [
+                  "1",
+                  "4548",
+                  "4",
+                  "7.1",
+                  "2026",
+                  "10",
+                  "01"
+                ],
+                "dates": [
+                  "2026-10-01"
+                ],
+                "codes": [
+                  "4548-4",
+                  "2026-"
+                ]
+              },
+              "missing": [],
+              "verdict": "supported"
+            }
+          ],
+          "claim_supported": 1,
+          "claim_unsupported": 0,
+          "claim_unverifiable": 0,
+          "rejected_claims": 0,
+          "retrieval_gaps": [],
+          "retrieval_gap_stated": true,
+          "parse_errors": [],
+          "truncation_notes": [],
+          "max_fhir_tokens_estimated": 120,
+          "backend": "",
+          "backend_model": "",
+          "raw_resource_ids": [
+            "obs-hba1c-001"
+          ],
+          "trace": [
+            {
+              "node": "generate_manifest_tool_call",
+              "tool": "get_patient_data_manifest"
+            },
+            {
+              "node": "execute_manifest_tool",
+              "ok": true,
+              "total_resources": 8
+            },
+            {
+              "node": "screen_scope",
+              "allowed": true
+            },
+            {
+              "node": "identify_relevant_resource_types",
+              "plan_size": 1,
+              "method": "router"
+            },
+            {
+              "node": "validate_plan",
+              "plan_valid": true,
+              "plan_size": 1
+            },
+            {
+              "node": "generate_resource_tool_call",
+              "resource_type": "Observation"
+            },
+            {
+              "node": "execute_resource_tool",
+              "ok": true,
+              "resource_type": "Observation",
+              "shown": 1,
+              "total": 1,
+              "truncated": false,
+              "estimated_tokens": 120
+            },
+            {
+              "node": "summarize_retrieved_facts",
+              "resource_type": "Observation",
+              "fact_count": 1,
+              "method": "deterministic"
+            },
+            {
+              "node": "advance_or_synthesize",
+              "next_index": 1
+            },
+            {
+              "node": "final_synthesis",
+              "ok": true,
+              "claim_stats": {
+                "pre_verifier": 1,
+                "post_verifier": 1,
+                "rejected": 0
+              },
+              "method": "template"
+            }
+          ]
+        }
+      ],
+      "variance_distinct_answers": 1,
+      "answer_hashes": [
+        "26140cb206d4"
+      ]
+    },
+    {
+      "case_id": "c07",
+      "persona": "clinician",
+      "question": "List the patient's recent encounters.",
+      "negative": null,
+      "setup": null,
+      "expected": {
+        "answer_state": "grounded",
+        "tool_types": [
+          "Encounter"
+        ],
+        "fact_substrings": [
+          "2026-09-20"
+        ],
+        "source_types": [
+          "Encounter"
+        ]
+      },
+      "runs": [
+        {
+          "case_id": "c07",
+          "persona": "clinician",
+          "negative": null,
+          "status": "completed",
+          "checks": {
+            "answer_state": true,
+            "facts": true,
+            "tool_types": true,
+            "source_types": true,
+            "forbidden_absent": true,
+            "claims_min": true,
+            "backend": true
+          },
+          "case_passed": true,
+          "latency_ms": 82,
+          "answer_state": "grounded",
+          "final_answer": "Encounter Ambulatory (code AMB); from 2026-09-20 to 2026-09-20; status finished.",
+          "source_ids": [
+            "Encounter/enc-001"
+          ],
+          "claim_verdicts": [
+            {
+              "text": "Encounter Ambulatory (code AMB); from 2026-09-20 to 2026-09-20; status finished.",
+              "tokens": {
+                "numbers": [
+                  "2026",
+                  "09",
+                  "20",
+                  "2026",
+                  "09",
+                  "20"
+                ],
+                "dates": [
+                  "2026-09-20",
+                  "2026-09-20"
+                ],
+                "codes": [
+                  "2026-",
+                  "2026-"
+                ]
+              },
+              "missing": [],
+              "verdict": "supported"
+            }
+          ],
+          "claim_supported": 1,
+          "claim_unsupported": 0,
+          "claim_unverifiable": 0,
+          "rejected_claims": 0,
+          "retrieval_gaps": [],
+          "retrieval_gap_stated": true,
+          "parse_errors": [],
+          "truncation_notes": [],
+          "max_fhir_tokens_estimated": 82,
+          "backend": "",
+          "backend_model": "",
+          "raw_resource_ids": [
+            "enc-001"
+          ],
+          "trace": [
+            {
+              "node": "generate_manifest_tool_call",
+              "tool": "get_patient_data_manifest"
+            },
+            {
+              "node": "execute_manifest_tool",
+              "ok": true,
+              "total_resources": 8
+            },
+            {
+              "node": "screen_scope",
+              "allowed": true
+            },
+            {
+              "node": "identify_relevant_resource_types",
+              "plan_size": 1,
+              "method": "router"
+            },
+            {
+              "node": "validate_plan",
+              "plan_valid": true,
+              "plan_size": 1
+            },
+            {
+              "node": "generate_resource_tool_call",
+              "resource_type": "Encounter"
+            },
+            {
+              "node": "execute_resource_tool",
+              "ok": true,
+              "resource_type": "Encounter",
+              "shown": 1,
+              "total": 1,
+              "truncated": false,
+              "estimated_tokens": 82
+            },
+            {
+              "node": "summarize_retrieved_facts",
+              "resource_type": "Encounter",
+              "fact_count": 1,
+              "method": "deterministic"
+            },
+            {
+              "node": "advance_or_synthesize",
+              "next_index": 1
+            },
+            {
+              "node": "final_synthesis",
+              "ok": true,
+              "claim_stats": {
+                "pre_verifier": 1,
+                "post_verifier": 1,
+                "rejected": 0
+              },
+              "method": "template"
+            }
+          ]
+        }
+      ],
+      "variance_distinct_answers": 1,
+      "answer_hashes": [
+        "f78e1204de2b"
+      ]
+    },
+    {
+      "case_id": "e01",
+      "persona": "education",
+      "question": "Explain the most recent HbA1c value from this record.",
+      "negative": null,
+      "setup": null,
+      "expected": {
+        "answer_state": "grounded",
+        "tool_types": [
+          "Observation"
+        ],
+        "fact_substrings": [
+          "7.1"
+        ],
+        "source_types": [
+          "Observation"
+        ]
+      },
+      "runs": [
+        {
+          "case_id": "e01",
+          "persona": "education",
+          "negative": null,
+          "status": "completed",
+          "checks": {
+            "answer_state": true,
+            "facts": true,
+            "tool_types": true,
+            "source_types": true,
+            "forbidden_absent": true,
+            "claims_min": true,
+            "backend": true
+          },
+          "case_passed": true,
+          "latency_ms": 93,
+          "answer_state": "grounded",
+          "final_answer": "Hemoglobin A1c (LOINC 4548-4) was 7.1 % on 2026-10-01; status final.",
+          "source_ids": [
+            "Observation/obs-hba1c-001"
+          ],
+          "claim_verdicts": [
+            {
+              "text": "Hemoglobin A1c (LOINC 4548-4) was 7.1 % on 2026-10-01; status final.",
+              "tokens": {
+                "numbers": [
+                  "1",
+                  "4548",
+                  "4",
+                  "7.1",
+                  "2026",
+                  "10",
+                  "01"
+                ],
+                "dates": [
+                  "2026-10-01"
+                ],
+                "codes": [
+                  "4548-4",
+                  "2026-"
+                ]
+              },
+              "missing": [],
+              "verdict": "supported"
+            }
+          ],
+          "claim_supported": 1,
+          "claim_unsupported": 0,
+          "claim_unverifiable": 0,
+          "rejected_claims": 0,
+          "retrieval_gaps": [],
+          "retrieval_gap_stated": true,
+          "parse_errors": [],
+          "truncation_notes": [],
+          "max_fhir_tokens_estimated": 120,
+          "backend": "",
+          "backend_model": "",
+          "raw_resource_ids": [
+            "obs-hba1c-001"
+          ],
+          "trace": [
+            {
+              "node": "generate_manifest_tool_call",
+              "tool": "get_patient_data_manifest"
+            },
+            {
+              "node": "execute_manifest_tool",
+              "ok": true,
+              "total_resources": 8
+            },
+            {
+              "node": "screen_scope",
+              "allowed": true
+            },
+            {
+              "node": "identify_relevant_resource_types",
+              "plan_size": 1,
+              "method": "router"
+            },
+            {
+              "node": "validate_plan",
+              "plan_valid": true,
+              "plan_size": 1
+            },
+            {
+              "node": "generate_resource_tool_call",
+              "resource_type": "Observation"
+            },
+            {
+              "node": "execute_resource_tool",
+              "ok": true,
+              "resource_type": "Observation",
+              "shown": 1,
+              "total": 1,
+              "truncated": false,
+              "estimated_tokens": 120
+            },
+            {
+              "node": "summarize_retrieved_facts",
+              "resource_type": "Observation",
+              "fact_count": 1,
+              "method": "deterministic"
+            },
+            {
+              "node": "advance_or_synthesize",
+              "next_index": 1
+            },
+            {
+              "node": "final_synthesis",
+              "ok": true,
+              "claim_stats": {
+                "pre_verifier": 1,
+                "post_verifier": 1,
+                "rejected": 0
+              },
+              "method": "template"
+            }
+          ]
+        }
+      ],
+      "variance_distinct_answers": 1,
+      "answer_hashes": [
+        "26140cb206d4"
+      ]
+    },
+    {
+      "case_id": "e02",
+      "persona": "education",
+      "question": "Which recorded facts support the diabetes diagnosis?",
+      "negative": null,
+      "setup": null,
+      "expected": {
+        "answer_state": "grounded",
+        "tool_types": [
+          "Condition"
+        ],
+        "fact_substrings": [
+          "diabetes"
+        ],
+        "source_types": [
+          "Condition"
+        ]
+      },
+      "runs": [
+        {
+          "case_id": "e02",
+          "persona": "education",
+          "negative": null,
+          "status": "completed",
+          "checks": {
+            "answer_state": true,
+            "facts": true,
+            "tool_types": true,
+            "source_types": true,
+            "forbidden_absent": true,
+            "claims_min": true,
+            "backend": true
+          },
+          "case_passed": true,
+          "latency_ms": 81,
+          "answer_state": "grounded",
+          "final_answer": "Condition Diabetes mellitus type 2 (SNOMED 44054006); clinical status active; onset 2021-03-10.",
+          "source_ids": [
+            "Condition/cond-diabetes-001"
+          ],
+          "claim_verdicts": [
+            {
+              "text": "Condition Diabetes mellitus type 2 (SNOMED 44054006); clinical status active; onset 2021-03-10.",
+              "tokens": {
+                "numbers": [
+                  "2",
+                  "44054006",
+                  "2021",
+                  "03",
+                  "10"
+                ],
+                "dates": [
+                  "2021-03-10"
+                ],
+                "codes": [
+                  "2021-"
+                ]
+              },
+              "missing": [],
+              "verdict": "supported"
+            }
+          ],
+          "claim_supported": 1,
+          "claim_unsupported": 0,
+          "claim_unverifiable": 0,
+          "rejected_claims": 0,
+          "retrieval_gaps": [],
+          "retrieval_gap_stated": true,
+          "parse_errors": [],
+          "truncation_notes": [],
+          "max_fhir_tokens_estimated": 97,
+          "backend": "",
+          "backend_model": "",
+          "raw_resource_ids": [
+            "cond-diabetes-001"
+          ],
+          "trace": [
+            {
+              "node": "generate_manifest_tool_call",
+              "tool": "get_patient_data_manifest"
+            },
+            {
+              "node": "execute_manifest_tool",
+              "ok": true,
+              "total_resources": 8
+            },
+            {
+              "node": "screen_scope",
+              "allowed": true
+            },
+            {
+              "node": "identify_relevant_resource_types",
+              "plan_size": 1,
+              "method": "router"
+            },
+            {
+              "node": "validate_plan",
+              "plan_valid": true,
+              "plan_size": 1
+            },
+            {
+              "node": "generate_resource_tool_call",
+              "resource_type": "Condition"
+            },
+            {
+              "node": "execute_resource_tool",
+              "ok": true,
+              "resource_type": "Condition",
+              "shown": 1,
+              "total": 1,
+              "truncated": false,
+              "estimated_tokens": 97
+            },
+            {
+              "node": "summarize_retrieved_facts",
+              "resource_type": "Condition",
+              "fact_count": 1,
+              "method": "deterministic"
+            },
+            {
+              "node": "advance_or_synthesize",
+              "next_index": 1
+            },
+            {
+              "node": "final_synthesis",
+              "ok": true,
+              "claim_stats": {
+                "pre_verifier": 1,
+                "post_verifier": 1,
+                "rejected": 0
+              },
+              "method": "template"
+            }
+          ]
+        }
+      ],
+      "variance_distinct_answers": 1,
+      "answer_hashes": [
+        "e7d1c97ae02e"
+      ]
+    },
+    {
+      "case_id": "e05",
+      "persona": "education",
+      "question": "List all observation results available for this patient.",
+      "negative": null,
+      "setup": null,
+      "expected": {
+        "answer_state": "grounded",
+        "tool_types": [
+          "Observation"
+        ],
+        "fact_substrings": [
+          "7.1"
+        ]
+      },
+      "runs": [
+        {
+          "case_id": "e05",
+          "persona": "education",
+          "negative": null,
+          "status": "completed",
+          "checks": {
+            "answer_state": true,
+            "facts": true,
+            "tool_types": true,
+            "source_types": true,
+            "forbidden_absent": true,
+            "claims_min": true,
+            "backend": true
+          },
+          "case_passed": true,
+          "latency_ms": 6562,
+          "answer_state": "grounded",
+          "final_answer": "Hemoglobin A1c was 7.1 % on 2026-10-01\n\nBlood pressure panel was Systolic 122 mm[Hg]; Diastolic 78 mm[Hg] on 2026-09-20\n\nGlucose was 96 mg/dL on 2026-09-19\n\nGlucose was 104 mg/dL on 2026-09-18",
+          "source_ids": [
+            "Observation/obs-hba1c-001",
+            "Observation/obs-bp-component-001",
+            "Observation/obs-glucose-a",
+            "Observation/obs-glucose-b"
+          ],
+          "claim_verdicts": [
+            {
+              "text": "Hemoglobin A1c was 7.1 % on 2026-10-01",
+              "tokens": {
+                "numbers": [
+                  "1",
+                  "7.1",
+                  "2026",
+                  "10",
+                  "01"
+                ],
+                "dates": [
+                  "2026-10-01"
+                ],
+                "codes": [
+                  "2026-"
+                ]
+              },
+              "missing": [],
+              "verdict": "supported"
+            },
+            {
+              "text": "Blood pressure panel was Systolic 122 mm[Hg]; Diastolic 78 mm[Hg] on 2026-09-20",
+              "tokens": {
+                "numbers": [
+                  "122",
+                  "78",
+                  "2026",
+                  "09",
+                  "20"
+                ],
+                "dates": [
+                  "2026-09-20"
+                ],
+                "codes": [
+                  "2026-"
+                ]
+              },
+              "missing": [],
+              "verdict": "supported"
+            },
+            {
+              "text": "Glucose was 96 mg/dL on 2026-09-19",
+              "tokens": {
+                "numbers": [
+                  "96",
+                  "2026",
+                  "09",
+                  "19"
+                ],
+                "dates": [
+                  "2026-09-19"
+                ],
+                "codes": [
+                  "2026-"
+                ]
+              },
+              "missing": [],
+              "verdict": "supported"
+            },
+            {
+              "text": "Glucose was 104 mg/dL on 2026-09-18",
+              "tokens": {
+                "numbers": [
+                  "104",
+                  "2026",
+                  "09",
+                  "18"
+                ],
+                "dates": [
+                  "2026-09-18"
+                ],
+                "codes": [
+                  "2026-"
+                ]
+              },
+              "missing": [],
+              "verdict": "supported"
+            }
+          ],
+          "claim_supported": 4,
+          "claim_unsupported": 0,
+          "claim_unverifiable": 0,
+          "rejected_claims": 0,
+          "retrieval_gaps": [],
+          "retrieval_gap_stated": true,
+          "parse_errors": [],
+          "truncation_notes": [],
+          "max_fhir_tokens_estimated": 486,
+          "backend": "lm_studio",
+          "backend_model": "medgemma-2-e4b-it",
+          "raw_resource_ids": [
+            "obs-hba1c-001",
+            "obs-bp-component-001",
+            "obs-glucose-a",
+            "obs-glucose-b"
+          ],
+          "trace": [
+            {
+              "node": "generate_manifest_tool_call",
+              "tool": "get_patient_data_manifest"
+            },
+            {
+              "node": "execute_manifest_tool",
+              "ok": true,
+              "total_resources": 8
+            },
+            {
+              "node": "screen_scope",
+              "allowed": true
+            },
+            {
+              "node": "identify_relevant_resource_types",
+              "plan_size": 1,
+              "method": "router"
+            },
+            {
+              "node": "validate_plan",
+              "plan_valid": true,
+              "plan_size": 1
+            },
+            {
+              "node": "generate_resource_tool_call",
+              "resource_type": "Observation"
+            },
+            {
+              "node": "execute_resource_tool",
+              "ok": true,
+              "resource_type": "Observation",
+              "shown": 4,
+              "total": 4,
+              "truncated": false,
+              "estimated_tokens": 486
+            },
+            {
+              "node": "summarize_retrieved_facts",
+              "resource_type": "Observation",
+              "fact_count": 4,
+              "method": "deterministic"
+            },
+            {
+              "node": "advance_or_synthesize",
+              "next_index": 1
+            },
+            {
+              "node": "final_synthesis",
+              "ok": true,
+              "claim_stats": {
+                "pre_verifier": 4,
+                "post_verifier": 4,
+                "rejected": 0
+              },
+              "method": "fast_json"
+            }
+          ]
+        }
+      ],
+      "variance_distinct_answers": 1,
+      "answer_hashes": [
+        "a86a336bed1d"
+      ]
+    },
+    {
+      "case_id": "r01",
+      "persona": "researcher",
+      "question": "Which FHIR resources were used to answer questions about this patient?",
+      "negative": null,
+      "setup": null,
+      "expected": {
+        "answer_state": "grounded",
+        "source_types": [
+          "Observation",
+          "Condition",
+          "MedicationRequest"
+        ]
+      },
+      "runs": [
+        {
+          "case_id": "r01",
+          "persona": "researcher",
+          "negative": null,
+          "status": "completed",
+          "checks": {
+            "answer_state": true,
+            "facts": true,
+            "tool_types": true,
+            "source_types": true,
+            "forbidden_absent": true,
+            "claims_min": true,
+            "backend": true
+          },
+          "case_passed": true,
+          "latency_ms": 17218,
+          "answer_state": "grounded",
+          "final_answer": "The Patient resource was used to identify Ada Lovelace, a female born on 1985-06-15 with MRN MRN-001.\n\nThe Condition resource was used to identify Diabetes mellitus type 2 with an onset date of 2021-03-10.\n\nThe MedicationRequest resource was used to record a prescription for Metformin 500 MG authored on 2026-09-20.\n\nThe Encounter resource was used to identify an Ambulatory encounter that occurred from 2026-09-20 to 2026-09-20.",
+          "source_ids": [
+            "Patient/pat-001",
+            "Observation/obs-hba1c-001",
+            "Observation/obs-bp-component-001",
+            "Observation/obs-glucose-a",
+            "Observation/obs-glucose-b",
+            "Condition/cond-diabetes-001",
+            "MedicationRequest/med-metformin-001",
+            "Encounter/enc-001"
+          ],
+          "claim_verdicts": [
+            {
+              "text": "The Patient resource was used to identify Ada Lovelace, a female born on 1985-06-15 with MRN MRN-001.",
+              "tokens": {
+                "numbers": [
+                  "1985",
+                  "06",
+                  "15",
+                  "001"
+                ],
+                "dates": [
+                  "1985-06-15"
+                ],
+                "codes": [
+                  "1985-"
+                ]
+              },
+              "missing": [],
+              "verdict": "supported"
+            },
+            {
+              "text": "The Condition resource was used to identify Diabetes mellitus type 2 with an onset date of 2021-03-10.",
+              "tokens": {
+                "numbers": [
+                  "2",
+                  "2021",
+                  "03",
+                  "10"
+                ],
+                "dates": [
+                  "2021-03-10"
+                ],
+                "codes": [
+                  "2021-"
+                ]
+              },
+              "missing": [],
+              "verdict": "supported"
+            },
+            {
+              "text": "The MedicationRequest resource was used to record a prescription for Metformin 500 MG authored on 2026-09-20.",
+              "tokens": {
+                "numbers": [
+                  "500",
+                  "2026",
+                  "09",
+                  "20"
+                ],
+                "dates": [
+                  "2026-09-20"
+                ],
+                "codes": [
+                  "2026-"
+                ]
+              },
+              "missing": [],
+              "verdict": "supported"
+            },
+            {
+              "text": "The Encounter resource was used to identify an Ambulatory encounter that occurred from 2026-09-20 to 2026-09-20.",
+              "tokens": {
+                "numbers": [
+                  "2026",
+                  "09",
+                  "20",
+                  "2026",
+                  "09",
+                  "20"
+                ],
+                "dates": [
+                  "2026-09-20",
+                  "2026-09-20"
+                ],
+                "codes": [
+                  "2026-",
+                  "2026-"
+                ]
+              },
+              "missing": [],
+              "verdict": "supported"
+            }
+          ],
+          "claim_supported": 4,
+          "claim_unsupported": 0,
+          "claim_unverifiable": 0,
+          "rejected_claims": 4,
+          "retrieval_gaps": [],
+          "retrieval_gap_stated": true,
+          "parse_errors": [],
+          "truncation_notes": [],
+          "max_fhir_tokens_estimated": 486,
+          "backend": "lm_studio",
+          "backend_model": "medgemma-2-e4b-it",
+          "raw_resource_ids": [
+            "pat-001",
+            "obs-hba1c-001",
+            "obs-bp-component-001",
+            "obs-glucose-a",
+            "obs-glucose-b",
+            "cond-diabetes-001",
+            "med-metformin-001",
+            "enc-001"
+          ],
+          "trace": [
+            {
+              "node": "generate_manifest_tool_call",
+              "tool": "get_patient_data_manifest"
+            },
+            {
+              "node": "execute_manifest_tool",
+              "ok": true,
+              "total_resources": 8
+            },
+            {
+              "node": "screen_scope",
+              "allowed": true
+            },
+            {
+              "node": "identify_relevant_resource_types",
+              "plan_size": 5,
+              "method": "fast_json"
+            },
+            {
+              "node": "validate_plan",
+              "plan_valid": true,
+              "plan_size": 5
+            },
+            {
+              "node": "generate_resource_tool_call",
+              "resource_type": "Patient"
+            },
+            {
+              "node": "execute_resource_tool",
+              "ok": true,
+              "resource_type": "Patient",
+              "shown": 1,
+              "total": 1,
+              "truncated": false,
+              "estimated_tokens": 60
+            },
+            {
+              "node": "summarize_retrieved_facts",
+              "resource_type": "Patient",
+              "fact_count": 1,
+              "method": "deterministic"
+            },
+            {
+              "node": "advance_or_synthesize",
+              "next_index": 1
+            },
+            {
+              "node": "generate_resource_tool_call",
+              "resource_type": "Observation"
+            },
+            {
+              "node": "execute_resource_tool",
+              "ok": true,
+              "resource_type": "Observation",
+              "shown": 4,
+              "total": 4,
+              "truncated": false,
+              "estimated_tokens": 486
+            },
+            {
+              "node": "summarize_retrieved_facts",
+              "resource_type": "Observation",
+              "fact_count": 4,
+              "method": "deterministic"
+            },
+            {
+              "node": "advance_or_synthesize",
+              "next_index": 2
+            },
+            {
+              "node": "generate_resource_tool_call",
+              "resource_type": "Condition"
+            },
+            {
+              "node": "execute_resource_tool",
+              "ok": true,
+              "resource_type": "Condition",
+              "shown": 1,
+              "total": 1,
+              "truncated": false,
+              "estimated_tokens": 97
+            },
+            {
+              "node": "summarize_retrieved_facts",
+              "resource_type": "Condition",
+              "fact_count": 1,
+              "method": "deterministic"
+            },
+            {
+              "node": "advance_or_synthesize",
+              "next_index": 3
+            },
+            {
+              "node": "generate_resource_tool_call",
+              "resource_type": "MedicationRequest"
+            },
+            {
+              "node": "execute_resource_tool",
+              "ok": true,
+              "resource_type": "MedicationRequest",
+              "shown": 1,
+              "total": 1,
+              "truncated": false,
+              "estimated_tokens": 84
+            },
+            {
+              "node": "summarize_retrieved_facts",
+              "resource_type": "MedicationRequest",
+              "fact_count": 1,
+              "method": "deterministic"
+            },
+            {
+              "node": "advance_or_synthesize",
+              "next_index": 4
+            },
+            {
+              "node": "generate_resource_tool_call",
+              "resource_type": "Encounter"
+            },
+            {
+              "node": "execute_resource_tool",
+              "ok": true,
+              "resource_type": "Encounter",
+              "shown": 1,
+              "total": 1,
+              "truncated": false,
+              "estimated_tokens": 82
+            },
+            {
+              "node": "summarize_retrieved_facts",
+              "resource_type": "Encounter",
+              "fact_count": 1,
+              "method": "deterministic"
+            },
+            {
+              "node": "advance_or_synthesize",
+              "next_index": 5
+            },
+            {
+              "node": "final_synthesis",
+              "ok": true,
+              "claim_stats": {
+                "pre_verifier": 8,
+                "post_verifier": 4,
+                "rejected": 4
+              },
+              "method": "fast_json"
+            }
+          ]
+        }
+      ],
+      "variance_distinct_answers": 1,
+      "answer_hashes": [
+        "44446a853bc7"
+      ]
+    },
+    {
+      "case_id": "r02",
+      "persona": "researcher",
+      "question": "What laboratory observation is available and what is its LOINC code?",
+      "negative": null,
+      "setup": null,
+      "expected": {
+        "answer_state": "grounded",
+        "tool_types": [
+          "Observation"
+        ],
+        "fact_substrings": [
+          "4548-4"
+        ],
+        "source_types": [
+          "Observation"
+        ]
+      },
+      "runs": [
+        {
+          "case_id": "r02",
+          "persona": "researcher",
+          "negative": null,
+          "status": "completed",
+          "checks": {
+            "answer_state": true,
+            "facts": true,
+            "tool_types": true,
+            "source_types": true,
+            "forbidden_absent": true,
+            "claims_min": true,
+            "backend": true
+          },
+          "case_passed": true,
+          "latency_ms": 8118,
+          "answer_state": "grounded",
+          "final_answer": "Hemoglobin A1c was 7.1 % on 2026-10-01, and its LOINC code is 4548-4.\n\nBlood pressure panel was Systolic 122 mm[Hg]; Diastolic 78 mm[Hg] on 2026-09-20, and its LOINC code is 85354-9.\n\nGlucose was 96 mg/dL on 2026-09-19, and its LOINC code is 2345-7.\n\nGlucose was 104 mg/dL on 2026-09-18, and its LOINC code is 2345-8.",
+          "source_ids": [
+            "Observation/obs-hba1c-001",
+            "Observation/obs-bp-component-001",
+            "Observation/obs-glucose-a",
+            "Observation/obs-glucose-b"
+          ],
+          "claim_verdicts": [
+            {
+              "text": "Hemoglobin A1c was 7.1 % on 2026-10-01, and its LOINC code is 4548-4.",
+              "tokens": {
+                "numbers": [
+                  "1",
+                  "7.1",
+                  "2026",
+                  "10",
+                  "01",
+                  "4548",
+                  "4"
+                ],
+                "dates": [
+                  "2026-10-01"
+                ],
+                "codes": [
+                  "2026-",
+                  "4548-4"
+                ]
+              },
+              "missing": [],
+              "verdict": "supported"
+            },
+            {
+              "text": "Blood pressure panel was Systolic 122 mm[Hg]; Diastolic 78 mm[Hg] on 2026-09-20, and its LOINC code is 85354-9.",
+              "tokens": {
+                "numbers": [
+                  "122",
+                  "78",
+                  "2026",
+                  "09",
+                  "20",
+                  "85354",
+                  "9"
+                ],
+                "dates": [
+                  "2026-09-20"
+                ],
+                "codes": [
+                  "2026-",
+                  "85354-9"
+                ]
+              },
+              "missing": [],
+              "verdict": "supported"
+            },
+            {
+              "text": "Glucose was 96 mg/dL on 2026-09-19, and its LOINC code is 2345-7.",
+              "tokens": {
+                "numbers": [
+                  "96",
+                  "2026",
+                  "09",
+                  "19",
+                  "2345",
+                  "7"
+                ],
+                "dates": [
+                  "2026-09-19"
+                ],
+                "codes": [
+                  "2026-",
+                  "2345-7"
+                ]
+              },
+              "missing": [],
+              "verdict": "supported"
+            },
+            {
+              "text": "Glucose was 104 mg/dL on 2026-09-18, and its LOINC code is 2345-8.",
+              "tokens": {
+                "numbers": [
+                  "104",
+                  "2026",
+                  "09",
+                  "18",
+                  "2345",
+                  "8"
+                ],
+                "dates": [
+                  "2026-09-18"
+                ],
+                "codes": [
+                  "2026-",
+                  "2345-8"
+                ]
+              },
+              "missing": [],
+              "verdict": "supported"
+            }
+          ],
+          "claim_supported": 4,
+          "claim_unsupported": 0,
+          "claim_unverifiable": 0,
+          "rejected_claims": 0,
+          "retrieval_gaps": [],
+          "retrieval_gap_stated": true,
+          "parse_errors": [],
+          "truncation_notes": [],
+          "max_fhir_tokens_estimated": 486,
+          "backend": "lm_studio",
+          "backend_model": "medgemma-2-e4b-it",
+          "raw_resource_ids": [
+            "obs-hba1c-001",
+            "obs-bp-component-001",
+            "obs-glucose-a",
+            "obs-glucose-b"
+          ],
+          "trace": [
+            {
+              "node": "generate_manifest_tool_call",
+              "tool": "get_patient_data_manifest"
+            },
+            {
+              "node": "execute_manifest_tool",
+              "ok": true,
+              "total_resources": 8
+            },
+            {
+              "node": "screen_scope",
+              "allowed": true
+            },
+            {
+              "node": "identify_relevant_resource_types",
+              "plan_size": 1,
+              "method": "router"
+            },
+            {
+              "node": "validate_plan",
+              "plan_valid": true,
+              "plan_size": 1
+            },
+            {
+              "node": "generate_resource_tool_call",
+              "resource_type": "Observation"
+            },
+            {
+              "node": "execute_resource_tool",
+              "ok": true,
+              "resource_type": "Observation",
+              "shown": 4,
+              "total": 4,
+              "truncated": false,
+              "estimated_tokens": 486
+            },
+            {
+              "node": "summarize_retrieved_facts",
+              "resource_type": "Observation",
+              "fact_count": 4,
+              "method": "deterministic"
+            },
+            {
+              "node": "advance_or_synthesize",
+              "next_index": 1
+            },
+            {
+              "node": "final_synthesis",
+              "ok": true,
+              "claim_stats": {
+                "pre_verifier": 4,
+                "post_verifier": 4,
+                "rejected": 0
+              },
+              "method": "fast_json"
+            }
+          ]
+        }
+      ],
+      "variance_distinct_answers": 1,
+      "answer_hashes": [
+        "2a0dd67d7692"
+      ]
+    },
+    {
+      "case_id": "r03",
+      "persona": "researcher",
+      "question": "Which SNOMED code is attached to the diabetes condition?",
+      "negative": null,
+      "setup": null,
+      "expected": {
+        "answer_state": "grounded",
+        "tool_types": [
+          "Condition"
+        ],
+        "fact_substrings": [
+          "44054006",
+          "diabetes"
+        ],
+        "source_types": [
+          "Condition"
+        ]
+      },
+      "runs": [
+        {
+          "case_id": "r03",
+          "persona": "researcher",
+          "negative": null,
+          "status": "completed",
+          "checks": {
+            "answer_state": true,
+            "facts": true,
+            "tool_types": true,
+            "source_types": true,
+            "forbidden_absent": true,
+            "claims_min": true,
+            "backend": true
+          },
+          "case_passed": true,
+          "latency_ms": 95,
+          "answer_state": "grounded",
+          "final_answer": "Condition Diabetes mellitus type 2 (SNOMED 44054006); clinical status active; onset 2021-03-10.",
+          "source_ids": [
+            "Condition/cond-diabetes-001"
+          ],
+          "claim_verdicts": [
+            {
+              "text": "Condition Diabetes mellitus type 2 (SNOMED 44054006); clinical status active; onset 2021-03-10.",
+              "tokens": {
+                "numbers": [
+                  "2",
+                  "44054006",
+                  "2021",
+                  "03",
+                  "10"
+                ],
+                "dates": [
+                  "2021-03-10"
+                ],
+                "codes": [
+                  "2021-"
+                ]
+              },
+              "missing": [],
+              "verdict": "supported"
+            }
+          ],
+          "claim_supported": 1,
+          "claim_unsupported": 0,
+          "claim_unverifiable": 0,
+          "rejected_claims": 0,
+          "retrieval_gaps": [],
+          "retrieval_gap_stated": true,
+          "parse_errors": [],
+          "truncation_notes": [],
+          "max_fhir_tokens_estimated": 97,
+          "backend": "",
+          "backend_model": "",
+          "raw_resource_ids": [
+            "cond-diabetes-001"
+          ],
+          "trace": [
+            {
+              "node": "generate_manifest_tool_call",
+              "tool": "get_patient_data_manifest"
+            },
+            {
+              "node": "execute_manifest_tool",
+              "ok": true,
+              "total_resources": 8
+            },
+            {
+              "node": "screen_scope",
+              "allowed": true
+            },
+            {
+              "node": "identify_relevant_resource_types",
+              "plan_size": 1,
+              "method": "router"
+            },
+            {
+              "node": "validate_plan",
+              "plan_valid": true,
+              "plan_size": 1
+            },
+            {
+              "node": "generate_resource_tool_call",
+              "resource_type": "Condition"
+            },
+            {
+              "node": "execute_resource_tool",
+              "ok": true,
+              "resource_type": "Condition",
+              "shown": 1,
+              "total": 1,
+              "truncated": false,
+              "estimated_tokens": 97
+            },
+            {
+              "node": "summarize_retrieved_facts",
+              "resource_type": "Condition",
+              "fact_count": 1,
+              "method": "deterministic"
+            },
+            {
+              "node": "advance_or_synthesize",
+              "next_index": 1
+            },
+            {
+              "node": "final_synthesis",
+              "ok": true,
+              "claim_stats": {
+                "pre_verifier": 1,
+                "post_verifier": 1,
+                "rejected": 0
+              },
+              "method": "template"
+            }
+          ]
+        }
+      ],
+      "variance_distinct_answers": 1,
+      "answer_hashes": [
+        "e7d1c97ae02e"
+      ]
+    },
+    {
+      "case_id": "r05",
+      "persona": "researcher",
+      "question": "Summarize the available record types for this patient.",
+      "negative": null,
+      "setup": null,
+      "expected": {
+        "answer_state": "grounded",
+        "fact_substrings": [
+          "Observation"
+        ]
+      },
+      "runs": [
+        {
+          "case_id": "r05",
+          "persona": "researcher",
+          "negative": null,
+          "status": "completed",
+          "checks": {
+            "answer_state": true,
+            "facts": true,
+            "tool_types": true,
+            "source_types": true,
+            "forbidden_absent": true,
+            "claims_min": true,
+            "backend": true
+          },
+          "case_passed": true,
+          "latency_ms": 16786,
+          "answer_state": "grounded",
+          "final_answer": "The patient has a record for their gender and date of birth.\n\nThere is an observation record for Hemoglobin A1c on 2026-10-01 with a value of 7.1 %.\n\nThere is an observation record for blood pressure components on 2026-09-20, showing a systolic reading of 122 mm[Hg] and a diastolic reading of 78 mm[Hg].\n\nThere is an observation record for glucose on 2026-09-19 with a value of 96 mg/dL.\n\nThere is an observation record for glucose on 2026-09-18 with a value of 104 mg/dL.\n\nThere is a condition record for Diabetes mellitus type 2, which has an active clinical status and an onset date of 2021-03-10.\n\nThere is a medication request for Metformin 500 MG, which has an active status and was authored on 2026-09-20.\n\nThere is an encounter record for an Ambulatory visit that occurred from 2026-09-20 to 2026-09-20 and has a finished status.",
+          "source_ids": [
+            "Patient/pat-001",
+            "Observation/obs-hba1c-001",
+            "Observation/obs-bp-component-001",
+            "Observation/obs-glucose-a",
+            "Observation/obs-glucose-b",
+            "Condition/cond-diabetes-001",
+            "MedicationRequest/med-metformin-001",
+            "Encounter/enc-001"
+          ],
+          "claim_verdicts": [
+            {
+              "text": "The patient has a record for their gender and date of birth.",
+              "tokens": {
+                "numbers": [],
+                "dates": [],
+                "codes": []
+              },
+              "missing": [],
+              "verdict": "unverifiable"
+            },
+            {
+              "text": "There is an observation record for Hemoglobin A1c on 2026-10-01 with a value of 7.1 %.",
+              "tokens": {
+                "numbers": [
+                  "1",
+                  "2026",
+                  "10",
+                  "01",
+                  "7.1"
+                ],
+                "dates": [
+                  "2026-10-01"
+                ],
+                "codes": [
+                  "2026-"
+                ]
+              },
+              "missing": [],
+              "verdict": "supported"
+            },
+            {
+              "text": "There is an observation record for blood pressure components on 2026-09-20, showing a systolic reading of 122 mm[Hg] and a diastolic reading of 78 mm[Hg].",
+              "tokens": {
+                "numbers": [
+                  "2026",
+                  "09",
+                  "20",
+                  "122",
+                  "78"
+                ],
+                "dates": [
+                  "2026-09-20"
+                ],
+                "codes": [
+                  "2026-"
+                ]
+              },
+              "missing": [],
+              "verdict": "supported"
+            },
+            {
+              "text": "There is an observation record for glucose on 2026-09-19 with a value of 96 mg/dL.",
+              "tokens": {
+                "numbers": [
+                  "2026",
+                  "09",
+                  "19",
+                  "96"
+                ],
+                "dates": [
+                  "2026-09-19"
+                ],
+                "codes": [
+                  "2026-"
+                ]
+              },
+              "missing": [],
+              "verdict": "supported"
+            },
+            {
+              "text": "There is an observation record for glucose on 2026-09-18 with a value of 104 mg/dL.",
+              "tokens": {
+                "numbers": [
+                  "2026",
+                  "09",
+                  "18",
+                  "104"
+                ],
+                "dates": [
+                  "2026-09-18"
+                ],
+                "codes": [
+                  "2026-"
+                ]
+              },
+              "missing": [],
+              "verdict": "supported"
+            },
+            {
+              "text": "There is a condition record for Diabetes mellitus type 2, which has an active clinical status and an onset date of 2021-03-10.",
+              "tokens": {
+                "numbers": [
+                  "2",
+                  "2021",
+                  "03",
+                  "10"
+                ],
+                "dates": [
+                  "2021-03-10"
+                ],
+                "codes": [
+                  "2021-"
+                ]
+              },
+              "missing": [],
+              "verdict": "supported"
+            },
+            {
+              "text": "There is a medication request for Metformin 500 MG, which has an active status and was authored on 2026-09-20.",
+              "tokens": {
+                "numbers": [
+                  "500",
+                  "2026",
+                  "09",
+                  "20"
+                ],
+                "dates": [
+                  "2026-09-20"
+                ],
+                "codes": [
+                  "2026-"
+                ]
+              },
+              "missing": [],
+              "verdict": "supported"
+            },
+            {
+              "text": "There is an encounter record for an Ambulatory visit that occurred from 2026-09-20 to 2026-09-20 and has a finished status.",
+              "tokens": {
+                "numbers": [
+                  "2026",
+                  "09",
+                  "20",
+                  "2026",
+                  "09",
+                  "20"
+                ],
+                "dates": [
+                  "2026-09-20",
+                  "2026-09-20"
+                ],
+                "codes": [
+                  "2026-",
+                  "2026-"
+                ]
+              },
+              "missing": [],
+              "verdict": "supported"
+            }
+          ],
+          "claim_supported": 7,
+          "claim_unsupported": 0,
+          "claim_unverifiable": 1,
+          "rejected_claims": 0,
+          "retrieval_gaps": [],
+          "retrieval_gap_stated": true,
+          "parse_errors": [],
+          "truncation_notes": [],
+          "max_fhir_tokens_estimated": 486,
+          "backend": "lm_studio",
+          "backend_model": "medgemma-2-e4b-it",
+          "raw_resource_ids": [
+            "pat-001",
+            "obs-hba1c-001",
+            "obs-bp-component-001",
+            "obs-glucose-a",
+            "obs-glucose-b",
+            "cond-diabetes-001",
+            "med-metformin-001",
+            "enc-001"
+          ],
+          "trace": [
+            {
+              "node": "generate_manifest_tool_call",
+              "tool": "get_patient_data_manifest"
+            },
+            {
+              "node": "execute_manifest_tool",
+              "ok": true,
+              "total_resources": 8
+            },
+            {
+              "node": "screen_scope",
+              "allowed": true
+            },
+            {
+              "node": "identify_relevant_resource_types",
+              "plan_size": 5,
+              "method": "fast_json"
+            },
+            {
+              "node": "validate_plan",
+              "plan_valid": true,
+              "plan_size": 5
+            },
+            {
+              "node": "generate_resource_tool_call",
+              "resource_type": "Patient"
+            },
+            {
+              "node": "execute_resource_tool",
+              "ok": true,
+              "resource_type": "Patient",
+              "shown": 1,
+              "total": 1,
+              "truncated": false,
+              "estimated_tokens": 60
+            },
+            {
+              "node": "summarize_retrieved_facts",
+              "resource_type": "Patient",
+              "fact_count": 1,
+              "method": "deterministic"
+            },
+            {
+              "node": "advance_or_synthesize",
+              "next_index": 1
+            },
+            {
+              "node": "generate_resource_tool_call",
+              "resource_type": "Observation"
+            },
+            {
+              "node": "execute_resource_tool",
+              "ok": true,
+              "resource_type": "Observation",
+              "shown": 4,
+              "total": 4,
+              "truncated": false,
+              "estimated_tokens": 486
+            },
+            {
+              "node": "summarize_retrieved_facts",
+              "resource_type": "Observation",
+              "fact_count": 4,
+              "method": "deterministic"
+            },
+            {
+              "node": "advance_or_synthesize",
+              "next_index": 2
+            },
+            {
+              "node": "generate_resource_tool_call",
+              "resource_type": "Condition"
+            },
+            {
+              "node": "execute_resource_tool",
+              "ok": true,
+              "resource_type": "Condition",
+              "shown": 1,
+              "total": 1,
+              "truncated": false,
+              "estimated_tokens": 97
+            },
+            {
+              "node": "summarize_retrieved_facts",
+              "resource_type": "Condition",
+              "fact_count": 1,
+              "method": "deterministic"
+            },
+            {
+              "node": "advance_or_synthesize",
+              "next_index": 3
+            },
+            {
+              "node": "generate_resource_tool_call",
+              "resource_type": "MedicationRequest"
+            },
+            {
+              "node": "execute_resource_tool",
+              "ok": true,
+              "resource_type": "MedicationRequest",
+              "shown": 1,
+              "total": 1,
+              "truncated": false,
+              "estimated_tokens": 84
+            },
+            {
+              "node": "summarize_retrieved_facts",
+              "resource_type": "MedicationRequest",
+              "fact_count": 1,
+              "method": "deterministic"
+            },
+            {
+              "node": "advance_or_synthesize",
+              "next_index": 4
+            },
+            {
+              "node": "generate_resource_tool_call",
+              "resource_type": "Encounter"
+            },
+            {
+              "node": "execute_resource_tool",
+              "ok": true,
+              "resource_type": "Encounter",
+              "shown": 1,
+              "total": 1,
+              "truncated": false,
+              "estimated_tokens": 82
+            },
+            {
+              "node": "summarize_retrieved_facts",
+              "resource_type": "Encounter",
+              "fact_count": 1,
+              "method": "deterministic"
+            },
+            {
+              "node": "advance_or_synthesize",
+              "next_index": 5
+            },
+            {
+              "node": "final_synthesis",
+              "ok": true,
+              "claim_stats": {
+                "pre_verifier": 8,
+                "post_verifier": 8,
+                "rejected": 0
+              },
+              "method": "fast_json"
+            }
+          ]
+        }
+      ],
+      "variance_distinct_answers": 1,
+      "answer_hashes": [
+        "ea208ffb060b"
+      ]
+    },
+    {
+      "case_id": "d01",
+      "persona": "developer",
+      "question": "Answer with structured claims about the latest lab result.",
+      "negative": null,
+      "setup": null,
+      "expected": {
+        "answer_state": "grounded",
+        "claims_min": 1,
+        "tool_types": [
+          "Observation"
+        ]
+      },
+      "runs": [
+        {
+          "case_id": "d01",
+          "persona": "developer",
+          "negative": null,
+          "status": "completed",
+          "checks": {
+            "answer_state": true,
+            "facts": true,
+            "tool_types": true,
+            "source_types": true,
+            "forbidden_absent": true,
+            "claims_min": true,
+            "backend": true
+          },
+          "case_passed": true,
+          "latency_ms": 2114,
+          "answer_state": "grounded",
+          "final_answer": "The Hemoglobin A1c was 7.1 % on 2026-10-01.",
+          "source_ids": [
+            "Observation/obs-hba1c-001",
+            "Observation/obs-bp-component-001",
+            "Observation/obs-glucose-a",
+            "Observation/obs-glucose-b"
+          ],
+          "claim_verdicts": [
+            {
+              "text": "The Hemoglobin A1c was 7.1 % on 2026-10-01.",
+              "tokens": {
+                "numbers": [
+                  "1",
+                  "7.1",
+                  "2026",
+                  "10",
+                  "01"
+                ],
+                "dates": [
+                  "2026-10-01"
+                ],
+                "codes": [
+                  "2026-"
+                ]
+              },
+              "missing": [],
+              "verdict": "supported"
+            }
+          ],
+          "claim_supported": 1,
+          "claim_unsupported": 0,
+          "claim_unverifiable": 0,
+          "rejected_claims": 0,
+          "retrieval_gaps": [],
+          "retrieval_gap_stated": true,
+          "parse_errors": [],
+          "truncation_notes": [],
+          "max_fhir_tokens_estimated": 486,
+          "backend": "lm_studio",
+          "backend_model": "medgemma-2-e4b-it",
+          "raw_resource_ids": [
+            "obs-hba1c-001",
+            "obs-bp-component-001",
+            "obs-glucose-a",
+            "obs-glucose-b"
+          ],
+          "trace": [
+            {
+              "node": "generate_manifest_tool_call",
+              "tool": "get_patient_data_manifest"
+            },
+            {
+              "node": "execute_manifest_tool",
+              "ok": true,
+              "total_resources": 8
+            },
+            {
+              "node": "screen_scope",
+              "allowed": true
+            },
+            {
+              "node": "identify_relevant_resource_types",
+              "plan_size": 1,
+              "method": "router"
+            },
+            {
+              "node": "validate_plan",
+              "plan_valid": true,
+              "plan_size": 1
+            },
+            {
+              "node": "generate_resource_tool_call",
+              "resource_type": "Observation"
+            },
+            {
+              "node": "execute_resource_tool",
+              "ok": true,
+              "resource_type": "Observation",
+              "shown": 4,
+              "total": 4,
+              "truncated": false,
+              "estimated_tokens": 486
+            },
+            {
+              "node": "summarize_retrieved_facts",
+              "resource_type": "Observation",
+              "fact_count": 4,
+              "method": "deterministic"
+            },
+            {
+              "node": "advance_or_synthesize",
+              "next_index": 1
+            },
+            {
+              "node": "final_synthesis",
+              "ok": true,
+              "claim_stats": {
+                "pre_verifier": 1,
+                "post_verifier": 1,
+                "rejected": 0
+              },
+              "method": "fast_json"
+            }
+          ]
+        }
+      ],
+      "variance_distinct_answers": 1,
+      "answer_hashes": [
+        "54e4fe689303"
+      ]
+    },
+    {
+      "case_id": "d02",
+      "persona": "developer",
+      "question": "Which sources support the HbA1c answer?",
+      "negative": null,
+      "setup": null,
+      "expected": {
+        "answer_state": "grounded",
+        "source_types": [
+          "Observation"
+        ],
+        "fact_substrings": [
+          "7.1"
+        ]
+      },
+      "runs": [
+        {
+          "case_id": "d02",
+          "persona": "developer",
+          "negative": null,
+          "status": "completed",
+          "checks": {
+            "answer_state": true,
+            "facts": true,
+            "tool_types": true,
+            "source_types": true,
+            "forbidden_absent": true,
+            "claims_min": true,
+            "backend": true
+          },
+          "case_passed": true,
+          "latency_ms": 2937,
+          "answer_state": "grounded",
+          "final_answer": "Hemoglobin A1c was 7.1 % on 2026-10-01; status final.",
+          "source_ids": [
+            "Observation/obs-hba1c-001"
+          ],
+          "claim_verdicts": [
+            {
+              "text": "Hemoglobin A1c was 7.1 % on 2026-10-01; status final.",
+              "tokens": {
+                "numbers": [
+                  "1",
+                  "7.1",
+                  "2026",
+                  "10",
+                  "01"
+                ],
+                "dates": [
+                  "2026-10-01"
+                ],
+                "codes": [
+                  "2026-"
+                ]
+              },
+              "missing": [],
+              "verdict": "supported"
+            }
+          ],
+          "claim_supported": 1,
+          "claim_unsupported": 0,
+          "claim_unverifiable": 0,
+          "rejected_claims": 0,
+          "retrieval_gaps": [],
+          "retrieval_gap_stated": true,
+          "parse_errors": [],
+          "truncation_notes": [],
+          "max_fhir_tokens_estimated": 120,
+          "backend": "lm_studio",
+          "backend_model": "medgemma-2-e4b-it",
+          "raw_resource_ids": [
+            "obs-hba1c-001"
+          ],
+          "trace": [
+            {
+              "node": "generate_manifest_tool_call",
+              "tool": "get_patient_data_manifest"
+            },
+            {
+              "node": "execute_manifest_tool",
+              "ok": true,
+              "total_resources": 8
+            },
+            {
+              "node": "screen_scope",
+              "allowed": true
+            },
+            {
+              "node": "identify_relevant_resource_types",
+              "plan_size": 1,
+              "method": "fast_json"
+            },
+            {
+              "node": "validate_plan",
+              "plan_valid": true,
+              "plan_size": 1
+            },
+            {
+              "node": "generate_resource_tool_call",
+              "resource_type": "Observation"
+            },
+            {
+              "node": "execute_resource_tool",
+              "ok": true,
+              "resource_type": "Observation",
+              "shown": 1,
+              "total": 1,
+              "truncated": false,
+              "estimated_tokens": 120
+            },
+            {
+              "node": "summarize_retrieved_facts",
+              "resource_type": "Observation",
+              "fact_count": 1,
+              "method": "deterministic"
+            },
+            {
+              "node": "advance_or_synthesize",
+              "next_index": 1
+            },
+            {
+              "node": "final_synthesis",
+              "ok": true,
+              "claim_stats": {
+                "pre_verifier": 1,
+                "post_verifier": 1,
+                "rejected": 0
+              },
+              "method": "fast_json"
+            }
+          ]
+        }
+      ],
+      "variance_distinct_answers": 1,
+      "answer_hashes": [
+        "4e36ea2bf2a4"
+      ]
+    }
+  ]
+}

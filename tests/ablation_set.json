@@ -1,0 +1,3248 @@
+{
+ "as_of": "2026-12-19",
+ "questions": [
+  {
+   "patient_id": "syn-01",
+   "category": "absence",
+   "question": "What is the patient allergic to?",
+   "kind": "absent",
+   "truth": {},
+   "id": "a001",
+   "split": "pilot"
+  },
+  {
+   "patient_id": "syn-01",
+   "category": "age",
+   "question": "How old is the patient?",
+   "kind": "number",
+   "truth": {
+    "number": 61
+   },
+   "id": "a002",
+   "split": "pilot"
+  },
+  {
+   "patient_id": "syn-01",
+   "category": "age at diagnosis",
+   "question": "How old was the patient when obesity was first recorded?",
+   "kind": "number",
+   "truth": {
+    "number": 40
+   },
+   "id": "a003",
+   "split": "pilot"
+  },
+  {
+   "patient_id": "syn-01",
+   "category": "change over time",
+   "question": "Has the patient's LDL cholesterol gone up or down since the first result on record?",
+   "kind": "direction",
+   "truth": {
+    "way": "up"
+   },
+   "id": "a004",
+   "split": "pilot"
+  },
+  {
+   "patient_id": "syn-01",
+   "category": "count",
+   "question": "How many creatinine results does the patient have on record?",
+   "kind": "number",
+   "truth": {
+    "number": 11
+   },
+   "id": "a005",
+   "split": "pilot"
+  },
+  {
+   "patient_id": "syn-01",
+   "category": "current medicine by name",
+   "question": "Is the patient currently taking metformin?",
+   "kind": "yesno",
+   "truth": {
+    "yes": true,
+    "names": [
+     "metformin"
+    ],
+    "past": [
+     "metformin"
+    ]
+   },
+   "id": "a006",
+   "split": "pilot"
+  },
+  {
+   "patient_id": "syn-01",
+   "category": "diagnosis date",
+   "question": "When did the patient's heart disease start?",
+   "kind": "date",
+   "truth": {
+    "date": "2007-10-11"
+   },
+   "id": "a007",
+   "split": "pilot"
+  },
+  {
+   "patient_id": "syn-01",
+   "category": "diagnosis date",
+   "question": "When did the patient's obesity start?",
+   "kind": "date",
+   "truth": {
+    "date": "2005-10-06"
+   },
+   "id": "a008",
+   "split": "pilot"
+  },
+  {
+   "patient_id": "syn-01",
+   "category": "plain language: condition",
+   "question": "Does the patient have heart disease?",
+   "kind": "yesno",
+   "truth": {
+    "yes": true,
+    "names": [
+     "ischemic heart disease"
+    ],
+    "past": []
+   },
+   "id": "a009",
+   "split": "pilot"
+  },
+  {
+   "patient_id": "syn-01",
+   "category": "plain language: condition",
+   "question": "Is there a diagnosis of low red blood cells?",
+   "kind": "yesno",
+   "truth": {
+    "yes": true,
+    "names": [
+     "anemia"
+    ],
+    "past": []
+   },
+   "id": "a010",
+   "split": "pilot"
+  },
+  {
+   "patient_id": "syn-01",
+   "category": "plain language: medicine",
+   "question": "Does the patient take any medicine for diabetes at present?",
+   "kind": "yesno",
+   "truth": {
+    "yes": true,
+    "names": [
+     "metformin"
+    ],
+    "past": [
+     "metformin"
+    ]
+   },
+   "id": "a011",
+   "split": "pilot"
+  },
+  {
+   "patient_id": "syn-01",
+   "category": "plain language: medicine",
+   "question": "Is the patient currently on medicine for high blood pressure?",
+   "kind": "yesno",
+   "truth": {
+    "yes": true,
+    "names": [
+     "lisinopril",
+     "metoprolol"
+    ],
+    "past": [
+     "lisinopril"
+    ]
+   },
+   "id": "a012",
+   "split": "pilot"
+  },
+  {
+   "patient_id": "syn-01",
+   "category": "plain language: medicine",
+   "question": "Is the patient using an inhaler at the moment?",
+   "kind": "yesno",
+   "truth": {
+    "yes": false,
+    "names": [
+     "albuterol"
+    ],
+    "past": []
+   },
+   "id": "a013",
+   "split": "pilot"
+  },
+  {
+   "patient_id": "syn-01",
+   "category": "plain language: result",
+   "question": "How well are the patient's kidneys filtering, according to the newest test?",
+   "kind": "value",
+   "truth": {
+    "values": [
+     100.46
+    ]
+   },
+   "id": "a014",
+   "split": "pilot"
+  },
+  {
+   "patient_id": "syn-01",
+   "category": "plain language: result",
+   "question": "What is the patient's bad cholesterol at the moment?",
+   "kind": "value",
+   "truth": {
+    "values": [
+     245.88
+    ]
+   },
+   "id": "a015",
+   "split": "pilot"
+  },
+  {
+   "patient_id": "syn-01",
+   "category": "plain language: result",
+   "question": "What is the patient's three-month average sugar test showing now?",
+   "kind": "value",
+   "truth": {
+    "values": [
+     6.02
+    ]
+   },
+   "id": "a016",
+   "split": "pilot"
+  },
+  {
+   "patient_id": "syn-01",
+   "category": "two results at once",
+   "question": "What are the latest HbA1c and the latest LDL cholesterol?",
+   "kind": "value",
+   "truth": {
+    "values": [
+     6.02,
+     245.88
+    ]
+   },
+   "id": "a017",
+   "split": "pilot"
+  },
+  {
+   "patient_id": "syn-01",
+   "category": "vaccines",
+   "question": "Has the patient had a shingles shot?",
+   "kind": "yesno",
+   "truth": {
+    "yes": false,
+    "names": [
+     "zoster"
+    ],
+    "past": []
+   },
+   "id": "a018",
+   "split": "pilot"
+  },
+  {
+   "patient_id": "syn-01",
+   "category": "visits",
+   "question": "When was the patient last seen?",
+   "kind": "date",
+   "truth": {
+    "date": "2026-12-07"
+   },
+   "id": "a019",
+   "split": "pilot"
+  },
+  {
+   "patient_id": "syn-02",
+   "category": "age",
+   "question": "How old is the patient?",
+   "kind": "number",
+   "truth": {
+    "number": 51
+   },
+   "id": "a020",
+   "split": "pilot"
+  },
+  {
+   "patient_id": "syn-02",
+   "category": "age at diagnosis",
+   "question": "How old was the patient when obesity was first recorded?",
+   "kind": "number",
+   "truth": {
+    "number": 37
+   },
+   "id": "a021",
+   "split": "pilot"
+  },
+  {
+   "patient_id": "syn-02",
+   "category": "allergies",
+   "question": "What is the patient allergic to?",
+   "kind": "set",
+   "truth": {
+    "names": [
+     "Eggs (edible)"
+    ]
+   },
+   "id": "a022",
+   "split": "pilot"
+  },
+  {
+   "patient_id": "syn-02",
+   "category": "allergies",
+   "question": "Which foods must the patient avoid because of allergies?",
+   "kind": "set",
+   "truth": {
+    "names": [
+     "Eggs (edible)"
+    ]
+   },
+   "id": "a023",
+   "split": "pilot"
+  },
+  {
+   "patient_id": "syn-02",
+   "category": "current medicine by name",
+   "question": "Is the patient currently taking hydrochlorothiazide?",
+   "kind": "yesno",
+   "truth": {
+    "yes": true,
+    "names": [
+     "hydrochlorothiazide"
+    ],
+    "past": [
+     "hydrochlorothiazide"
+    ]
+   },
+   "id": "a024",
+   "split": "pilot"
+  },
+  {
+   "patient_id": "syn-02",
+   "category": "diagnosis date",
+   "question": "When did the patient's prediabetes start?",
+   "kind": "date",
+   "truth": {
+    "date": "2026-05-25"
+   },
+   "id": "a025",
+   "split": "pilot"
+  },
+  {
+   "patient_id": "syn-02",
+   "category": "latest date",
+   "question": "When was the patient's eGFR last measured?",
+   "kind": "date",
+   "truth": {
+    "date": "2026-05-25"
+   },
+   "id": "a026",
+   "split": "pilot"
+  },
+  {
+   "patient_id": "syn-02",
+   "category": "latest value",
+   "question": "What is the patient's latest platelet count?",
+   "kind": "value",
+   "truth": {
+    "values": [
+     415.66
+    ]
+   },
+   "id": "a027",
+   "split": "pilot"
+  },
+  {
+   "patient_id": "syn-02",
+   "category": "latest value",
+   "question": "What was the most recent blood pressure?",
+   "kind": "value",
+   "truth": {
+    "values": [
+     73.0,
+     127.0
+    ]
+   },
+   "id": "a028",
+   "split": "pilot"
+  },
+  {
+   "patient_id": "syn-02",
+   "category": "plain language: condition",
+   "question": "Is there a diagnosis of low red blood cells?",
+   "kind": "yesno",
+   "truth": {
+    "yes": false,
+    "names": [
+     "anemia"
+    ],
+    "past": []
+   },
+   "id": "a029",
+   "split": "pilot"
+  },
+  {
+   "patient_id": "syn-02",
+   "category": "plain language: result",
+   "question": "How well are the patient's kidneys filtering, according to the newest test?",
+   "kind": "value",
+   "truth": {
+    "values": [
+     82.63
+    ]
+   },
+   "id": "a030",
+   "split": "pilot"
+  },
+  {
+   "patient_id": "syn-02",
+   "category": "plain language: result",
+   "question": "What did the last test of the patient's clotting cells show?",
+   "kind": "value",
+   "truth": {
+    "values": [
+     415.66
+    ]
+   },
+   "id": "a031",
+   "split": "pilot"
+  },
+  {
+   "patient_id": "syn-02",
+   "category": "two results at once",
+   "question": "What are the latest HbA1c and the latest LDL cholesterol?",
+   "kind": "value",
+   "truth": {
+    "values": [
+     5.86,
+     93.65
+    ]
+   },
+   "id": "a032",
+   "split": "pilot"
+  },
+  {
+   "patient_id": "syn-02",
+   "category": "vaccines",
+   "question": "Has the patient had a shingles shot?",
+   "kind": "yesno",
+   "truth": {
+    "yes": true,
+    "names": [
+     "zoster"
+    ],
+    "past": []
+   },
+   "id": "a033",
+   "split": "pilot"
+  },
+  {
+   "patient_id": "syn-02",
+   "category": "visits",
+   "question": "When was the patient last seen?",
+   "kind": "date",
+   "truth": {
+    "date": "2026-09-21"
+   },
+   "id": "a034",
+   "split": "pilot"
+  },
+  {
+   "patient_id": "syn-03",
+   "category": "absence",
+   "question": "What is the patient allergic to?",
+   "kind": "absent",
+   "truth": {},
+   "id": "a035",
+   "split": "pilot"
+  },
+  {
+   "patient_id": "syn-03",
+   "category": "absence",
+   "question": "What is the patient's latest HbA1c?",
+   "kind": "absent",
+   "truth": {},
+   "id": "a036",
+   "split": "pilot"
+  },
+  {
+   "patient_id": "syn-03",
+   "category": "age",
+   "question": "How old is the patient?",
+   "kind": "number",
+   "truth": {
+    "number": 40
+   },
+   "id": "a037",
+   "split": "pilot"
+  },
+  {
+   "patient_id": "syn-03",
+   "category": "change over time",
+   "question": "Has the patient's body weight gone up or down since the first result on record?",
+   "kind": "direction",
+   "truth": {
+    "way": "up"
+   },
+   "id": "a038",
+   "split": "pilot"
+  },
+  {
+   "patient_id": "syn-03",
+   "category": "highest ever",
+   "question": "What is the highest body weight ever recorded for this patient?",
+   "kind": "value",
+   "truth": {
+    "values": [
+     75.8
+    ]
+   },
+   "id": "a039",
+   "split": "pilot"
+  },
+  {
+   "patient_id": "syn-03",
+   "category": "latest date",
+   "question": "When was the patient's LDL cholesterol last measured?",
+   "kind": "date",
+   "truth": {
+    "date": "2023-11-01"
+   },
+   "id": "a040",
+   "split": "pilot"
+  },
+  {
+   "patient_id": "syn-03",
+   "category": "latest value",
+   "question": "What is the patient's latest body weight?",
+   "kind": "value",
+   "truth": {
+    "values": [
+     75.8
+    ]
+   },
+   "id": "a041",
+   "split": "pilot"
+  },
+  {
+   "patient_id": "syn-03",
+   "category": "plain language: condition",
+   "question": "Does the patient have heart disease?",
+   "kind": "yesno",
+   "truth": {
+    "yes": false,
+    "names": [
+     "ischemic heart disease"
+    ],
+    "past": []
+   },
+   "id": "a042",
+   "split": "pilot"
+  },
+  {
+   "patient_id": "syn-03",
+   "category": "plain language: condition",
+   "question": "Does the patient stop breathing during sleep, according to the diagnoses?",
+   "kind": "yesno",
+   "truth": {
+    "yes": false,
+    "names": [
+     "sleep apnea"
+    ],
+    "past": []
+   },
+   "id": "a043",
+   "split": "pilot"
+  },
+  {
+   "patient_id": "syn-03",
+   "category": "plain language: medicine",
+   "question": "Is the patient using an inhaler at the moment?",
+   "kind": "yesno",
+   "truth": {
+    "yes": false,
+    "names": [
+     "albuterol"
+    ],
+    "past": []
+   },
+   "id": "a044",
+   "split": "pilot"
+  },
+  {
+   "patient_id": "syn-03",
+   "category": "visits",
+   "question": "When was the patient last seen?",
+   "kind": "date",
+   "truth": {
+    "date": "2026-09-21"
+   },
+   "id": "a045",
+   "split": "pilot"
+  },
+  {
+   "patient_id": "syn-04",
+   "category": "age at diagnosis",
+   "question": "How old was the patient when obesity was first recorded?",
+   "kind": "number",
+   "truth": {
+    "number": 42
+   },
+   "id": "a046",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-04",
+   "category": "change over time",
+   "question": "Has the patient's creatinine gone up or down since the first result on record?",
+   "kind": "direction",
+   "truth": {
+    "way": "up"
+   },
+   "id": "a047",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-04",
+   "category": "count",
+   "question": "How many LDL cholesterol results does the patient have on record?",
+   "kind": "number",
+   "truth": {
+    "number": 13
+   },
+   "id": "a048",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-04",
+   "category": "count",
+   "question": "How many body weight results does the patient have on record?",
+   "kind": "number",
+   "truth": {
+    "number": 11
+   },
+   "id": "a049",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-04",
+   "category": "highest ever",
+   "question": "What is the highest LDL cholesterol ever recorded for this patient?",
+   "kind": "value",
+   "truth": {
+    "values": [
+     176.42
+    ]
+   },
+   "id": "a050",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-04",
+   "category": "latest date",
+   "question": "When was the patient's platelet count last measured?",
+   "kind": "date",
+   "truth": {
+    "date": "2022-06-16"
+   },
+   "id": "a051",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-04",
+   "category": "latest value",
+   "question": "What is the patient's latest body weight?",
+   "kind": "value",
+   "truth": {
+    "values": [
+     96.5
+    ]
+   },
+   "id": "a052",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-04",
+   "category": "latest value",
+   "question": "What is the patient's latest eGFR?",
+   "kind": "value",
+   "truth": {
+    "values": [
+     74.717
+    ]
+   },
+   "id": "a053",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-04",
+   "category": "plain language: condition",
+   "question": "Does the patient have a diagnosis of thinning bones?",
+   "kind": "yesno",
+   "truth": {
+    "yes": true,
+    "names": [
+     "osteoporosis"
+    ],
+    "past": []
+   },
+   "id": "a054",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-04",
+   "category": "plain language: condition",
+   "question": "Is there a diagnosis of low red blood cells?",
+   "kind": "yesno",
+   "truth": {
+    "yes": true,
+    "names": [
+     "anemia"
+    ],
+    "past": []
+   },
+   "id": "a055",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-04",
+   "category": "plain language: medicine",
+   "question": "Is the patient currently taking anything to lower cholesterol?",
+   "kind": "yesno",
+   "truth": {
+    "yes": true,
+    "names": [
+     "simvastatin"
+    ],
+    "past": [
+     "simvastatin"
+    ]
+   },
+   "id": "a056",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-04",
+   "category": "two results at once",
+   "question": "What are the latest HbA1c and the latest LDL cholesterol?",
+   "kind": "value",
+   "truth": {
+    "values": [
+     6.14,
+     125.86
+    ]
+   },
+   "id": "a057",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-04",
+   "category": "visits",
+   "question": "When was the patient last seen?",
+   "kind": "date",
+   "truth": {
+    "date": "2026-07-23"
+   },
+   "id": "a058",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-05",
+   "category": "absence",
+   "question": "What is the patient allergic to?",
+   "kind": "absent",
+   "truth": {},
+   "id": "a059",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-05",
+   "category": "age",
+   "question": "How old is the patient?",
+   "kind": "number",
+   "truth": {
+    "number": 53
+   },
+   "id": "a060",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-05",
+   "category": "age at diagnosis",
+   "question": "How old was the patient when obesity was first recorded?",
+   "kind": "number",
+   "truth": {
+    "number": 41
+   },
+   "id": "a061",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-05",
+   "category": "change over time",
+   "question": "Has the patient's LDL cholesterol gone up or down since the first result on record?",
+   "kind": "direction",
+   "truth": {
+    "way": "up"
+   },
+   "id": "a062",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-05",
+   "category": "change over time",
+   "question": "Has the patient's creatinine gone up or down since the first result on record?",
+   "kind": "direction",
+   "truth": {
+    "way": "down"
+   },
+   "id": "a063",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-05",
+   "category": "count",
+   "question": "How many eGFR results does the patient have on record?",
+   "kind": "number",
+   "truth": {
+    "number": 12
+   },
+   "id": "a064",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-05",
+   "category": "current medicine by name",
+   "question": "Is the patient currently taking hydrochlorothiazide?",
+   "kind": "yesno",
+   "truth": {
+    "yes": true,
+    "names": [
+     "hydrochlorothiazide"
+    ],
+    "past": [
+     "hydrochlorothiazide"
+    ]
+   },
+   "id": "a065",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-05",
+   "category": "diagnosis date",
+   "question": "When did the patient's asthma start?",
+   "kind": "date",
+   "truth": {
+    "date": "2001-07-28"
+   },
+   "id": "a066",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-05",
+   "category": "diagnosis date",
+   "question": "When did the patient's high blood pressure start?",
+   "kind": "date",
+   "truth": {
+    "date": "2016-10-07"
+   },
+   "id": "a067",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-05",
+   "category": "diagnosis date",
+   "question": "When did the patient's obesity start?",
+   "kind": "date",
+   "truth": {
+    "date": "2014-09-26"
+   },
+   "id": "a068",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-05",
+   "category": "highest ever",
+   "question": "What is the highest creatinine ever recorded for this patient?",
+   "kind": "value",
+   "truth": {
+    "values": [
+     1.6
+    ]
+   },
+   "id": "a069",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-05",
+   "category": "highest ever",
+   "question": "What is the highest eGFR ever recorded for this patient?",
+   "kind": "value",
+   "truth": {
+    "values": [
+     159.24
+    ]
+   },
+   "id": "a070",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-05",
+   "category": "plain language: condition",
+   "question": "Does the patient stop breathing during sleep, according to the diagnoses?",
+   "kind": "yesno",
+   "truth": {
+    "yes": false,
+    "names": [
+     "sleep apnea"
+    ],
+    "past": []
+   },
+   "id": "a071",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-05",
+   "category": "plain language: condition",
+   "question": "Has the patient been diagnosed with asthma?",
+   "kind": "yesno",
+   "truth": {
+    "yes": true,
+    "names": [
+     "asthma"
+    ],
+    "past": []
+   },
+   "id": "a072",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-05",
+   "category": "plain language: condition",
+   "question": "Has the patient been diagnosed with high blood pressure?",
+   "kind": "yesno",
+   "truth": {
+    "yes": true,
+    "names": [
+     "essential hypertension"
+    ],
+    "past": []
+   },
+   "id": "a073",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-05",
+   "category": "plain language: medicine",
+   "question": "Is the patient using an inhaler at the moment?",
+   "kind": "yesno",
+   "truth": {
+    "yes": true,
+    "names": [
+     "albuterol"
+    ],
+    "past": [
+     "albuterol"
+    ]
+   },
+   "id": "a074",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-05",
+   "category": "two results at once",
+   "question": "What are the latest HbA1c and the latest LDL cholesterol?",
+   "kind": "value",
+   "truth": {
+    "values": [
+     6.07,
+     116.08
+    ]
+   },
+   "id": "a075",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-05",
+   "category": "vaccines",
+   "question": "Has the patient had a shingles shot?",
+   "kind": "yesno",
+   "truth": {
+    "yes": true,
+    "names": [
+     "zoster"
+    ],
+    "past": []
+   },
+   "id": "a076",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-05",
+   "category": "visits",
+   "question": "When was the patient last seen?",
+   "kind": "date",
+   "truth": {
+    "date": "2026-12-18"
+   },
+   "id": "a077",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-06",
+   "category": "absence",
+   "question": "What is the patient allergic to?",
+   "kind": "absent",
+   "truth": {},
+   "id": "a078",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-06",
+   "category": "age",
+   "question": "How old is the patient?",
+   "kind": "number",
+   "truth": {
+    "number": 51
+   },
+   "id": "a079",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-06",
+   "category": "change over time",
+   "question": "Has the patient's eGFR gone up or down since the first result on record?",
+   "kind": "direction",
+   "truth": {
+    "way": "down"
+   },
+   "id": "a080",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-06",
+   "category": "highest ever",
+   "question": "What is the highest eGFR ever recorded for this patient?",
+   "kind": "value",
+   "truth": {
+    "values": [
+     155.3
+    ]
+   },
+   "id": "a081",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-06",
+   "category": "plain language: medicine",
+   "question": "Does the patient take any medicine for diabetes at present?",
+   "kind": "yesno",
+   "truth": {
+    "yes": false,
+    "names": [
+     "metformin",
+     "insulin"
+    ],
+    "past": []
+   },
+   "id": "a082",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-06",
+   "category": "plain language: result",
+   "question": "How heavy is the patient now?",
+   "kind": "value",
+   "truth": {
+    "values": [
+     73.7
+    ]
+   },
+   "id": "a083",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-06",
+   "category": "plain language: result",
+   "question": "What is the patient's bad cholesterol at the moment?",
+   "kind": "value",
+   "truth": {
+    "values": [
+     123.91
+    ]
+   },
+   "id": "a084",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-06",
+   "category": "vaccines",
+   "question": "Has the patient had a shingles shot?",
+   "kind": "yesno",
+   "truth": {
+    "yes": true,
+    "names": [
+     "zoster"
+    ],
+    "past": []
+   },
+   "id": "a085",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-06",
+   "category": "visits",
+   "question": "When was the patient last seen?",
+   "kind": "date",
+   "truth": {
+    "date": "2026-04-25"
+   },
+   "id": "a086",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-07",
+   "category": "absence",
+   "question": "What is the patient allergic to?",
+   "kind": "absent",
+   "truth": {},
+   "id": "a087",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-07",
+   "category": "age",
+   "question": "How old is the patient?",
+   "kind": "number",
+   "truth": {
+    "number": 77
+   },
+   "id": "a088",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-07",
+   "category": "age at diagnosis",
+   "question": "How old was the patient when anemia was first recorded?",
+   "kind": "number",
+   "truth": {
+    "number": 48
+   },
+   "id": "a089",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-07",
+   "category": "age at diagnosis",
+   "question": "How old was the patient when heart disease was first recorded?",
+   "kind": "number",
+   "truth": {
+    "number": 52
+   },
+   "id": "a090",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-07",
+   "category": "change over time",
+   "question": "Has the patient's creatinine gone up or down since the first result on record?",
+   "kind": "direction",
+   "truth": {
+    "way": "down"
+   },
+   "id": "a091",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-07",
+   "category": "count",
+   "question": "How many LDL cholesterol results does the patient have on record?",
+   "kind": "number",
+   "truth": {
+    "number": 5
+   },
+   "id": "a092",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-07",
+   "category": "count",
+   "question": "How many eGFR results does the patient have on record?",
+   "kind": "number",
+   "truth": {
+    "number": 4
+   },
+   "id": "a093",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-07",
+   "category": "latest date",
+   "question": "When was the patient's creatinine last measured?",
+   "kind": "date",
+   "truth": {
+    "date": "2026-09-24"
+   },
+   "id": "a094",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-07",
+   "category": "plain language: medicine",
+   "question": "Is the patient on a water pill right now?",
+   "kind": "yesno",
+   "truth": {
+    "yes": false,
+    "names": [
+     "hydrochlorothiazide"
+    ],
+    "past": []
+   },
+   "id": "a095",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-07",
+   "category": "plain language: result",
+   "question": "What did the last test of the patient's clotting cells show?",
+   "kind": "value",
+   "truth": {
+    "values": [
+     348.08
+    ]
+   },
+   "id": "a096",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-07",
+   "category": "two results at once",
+   "question": "What are the latest HbA1c and the latest LDL cholesterol?",
+   "kind": "value",
+   "truth": {
+    "values": [
+     6.08,
+     187.68
+    ]
+   },
+   "id": "a097",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-07",
+   "category": "vaccines",
+   "question": "Has the patient had a shingles shot?",
+   "kind": "yesno",
+   "truth": {
+    "yes": false,
+    "names": [
+     "zoster"
+    ],
+    "past": []
+   },
+   "id": "a098",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-07",
+   "category": "visits",
+   "question": "When was the patient last seen?",
+   "kind": "date",
+   "truth": {
+    "date": "2026-09-24"
+   },
+   "id": "a099",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-08",
+   "category": "absence",
+   "question": "What is the patient allergic to?",
+   "kind": "absent",
+   "truth": {},
+   "id": "a100",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-08",
+   "category": "absence",
+   "question": "What is the patient's latest HbA1c?",
+   "kind": "absent",
+   "truth": {},
+   "id": "a101",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-08",
+   "category": "change over time",
+   "question": "Has the patient's eGFR gone up or down since the first result on record?",
+   "kind": "direction",
+   "truth": {
+    "way": "down"
+   },
+   "id": "a102",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-08",
+   "category": "highest ever",
+   "question": "What is the highest LDL cholesterol ever recorded for this patient?",
+   "kind": "value",
+   "truth": {
+    "values": [
+     161.68
+    ]
+   },
+   "id": "a103",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-08",
+   "category": "highest ever",
+   "question": "What is the highest creatinine ever recorded for this patient?",
+   "kind": "value",
+   "truth": {
+    "values": [
+     3.462
+    ]
+   },
+   "id": "a104",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-08",
+   "category": "latest value",
+   "question": "What is the patient's latest platelet count?",
+   "kind": "value",
+   "truth": {
+    "values": [
+     398.27
+    ]
+   },
+   "id": "a105",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-08",
+   "category": "plain language: medicine",
+   "question": "Is the patient currently taking anything to lower cholesterol?",
+   "kind": "yesno",
+   "truth": {
+    "yes": true,
+    "names": [
+     "simvastatin"
+    ],
+    "past": [
+     "simvastatin"
+    ]
+   },
+   "id": "a106",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-08",
+   "category": "vaccines",
+   "question": "Has the patient had a shingles shot?",
+   "kind": "yesno",
+   "truth": {
+    "yes": true,
+    "names": [
+     "zoster"
+    ],
+    "past": []
+   },
+   "id": "a107",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-08",
+   "category": "visits",
+   "question": "When was the patient last seen?",
+   "kind": "date",
+   "truth": {
+    "date": "2025-12-28"
+   },
+   "id": "a108",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-09",
+   "category": "age",
+   "question": "How old is the patient?",
+   "kind": "number",
+   "truth": {
+    "number": 56
+   },
+   "id": "a109",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-09",
+   "category": "age at diagnosis",
+   "question": "How old was the patient when obesity was first recorded?",
+   "kind": "number",
+   "truth": {
+    "number": 34
+   },
+   "id": "a110",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-09",
+   "category": "latest date",
+   "question": "When was the patient's creatinine last measured?",
+   "kind": "date",
+   "truth": {
+    "date": "2026-07-12"
+   },
+   "id": "a111",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-09",
+   "category": "latest date",
+   "question": "When was the patient's platelet count last measured?",
+   "kind": "date",
+   "truth": {
+    "date": "2022-06-19"
+   },
+   "id": "a112",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-09",
+   "category": "plain language: condition",
+   "question": "Does the patient have a diagnosis of thinning bones?",
+   "kind": "yesno",
+   "truth": {
+    "yes": false,
+    "names": [
+     "osteoporosis"
+    ],
+    "past": []
+   },
+   "id": "a113",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-09",
+   "category": "plain language: condition",
+   "question": "Does the patient have heart disease?",
+   "kind": "yesno",
+   "truth": {
+    "yes": false,
+    "names": [
+     "ischemic heart disease"
+    ],
+    "past": []
+   },
+   "id": "a114",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-09",
+   "category": "plain language: medicine",
+   "question": "Is the patient currently taking anything to lower cholesterol?",
+   "kind": "yesno",
+   "truth": {
+    "yes": false,
+    "names": [
+     "simvastatin",
+     "atorvastatin"
+    ],
+    "past": []
+   },
+   "id": "a115",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-09",
+   "category": "plain language: result",
+   "question": "How heavy is the patient now?",
+   "kind": "value",
+   "truth": {
+    "values": [
+     94.7
+    ]
+   },
+   "id": "a116",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-09",
+   "category": "two results at once",
+   "question": "What are the latest HbA1c and the latest LDL cholesterol?",
+   "kind": "value",
+   "truth": {
+    "values": [
+     5.84,
+     143.62
+    ]
+   },
+   "id": "a117",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-09",
+   "category": "vaccines",
+   "question": "Has the patient had a shingles shot?",
+   "kind": "yesno",
+   "truth": {
+    "yes": true,
+    "names": [
+     "zoster"
+    ],
+    "past": []
+   },
+   "id": "a118",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-09",
+   "category": "visits",
+   "question": "When was the patient last seen?",
+   "kind": "date",
+   "truth": {
+    "date": "2026-07-26"
+   },
+   "id": "a119",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-10",
+   "category": "absence",
+   "question": "What is the patient allergic to?",
+   "kind": "absent",
+   "truth": {},
+   "id": "a120",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-10",
+   "category": "age at diagnosis",
+   "question": "How old was the patient when heart disease was first recorded?",
+   "kind": "number",
+   "truth": {
+    "number": 49
+   },
+   "id": "a121",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-10",
+   "category": "age at diagnosis",
+   "question": "How old was the patient when high blood pressure was first recorded?",
+   "kind": "number",
+   "truth": {
+    "number": 49
+   },
+   "id": "a122",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-10",
+   "category": "change over time",
+   "question": "Has the patient's LDL cholesterol gone up or down since the first result on record?",
+   "kind": "direction",
+   "truth": {
+    "way": "down"
+   },
+   "id": "a123",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-10",
+   "category": "count",
+   "question": "How many body weight results does the patient have on record?",
+   "kind": "number",
+   "truth": {
+    "number": 13
+   },
+   "id": "a124",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-10",
+   "category": "current medicine by name",
+   "question": "Is the patient currently taking lisinopril?",
+   "kind": "yesno",
+   "truth": {
+    "yes": true,
+    "names": [
+     "lisinopril"
+    ],
+    "past": [
+     "lisinopril"
+    ]
+   },
+   "id": "a125",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-10",
+   "category": "latest date",
+   "question": "When was the patient's eGFR last measured?",
+   "kind": "date",
+   "truth": {
+    "date": "2026-08-16"
+   },
+   "id": "a126",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-10",
+   "category": "plain language: condition",
+   "question": "Does the patient have a diagnosis of thinning bones?",
+   "kind": "yesno",
+   "truth": {
+    "yes": false,
+    "names": [
+     "osteoporosis"
+    ],
+    "past": []
+   },
+   "id": "a127",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-10",
+   "category": "plain language: condition",
+   "question": "Has the patient been diagnosed with high blood pressure?",
+   "kind": "yesno",
+   "truth": {
+    "yes": true,
+    "names": [
+     "essential hypertension"
+    ],
+    "past": []
+   },
+   "id": "a128",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-10",
+   "category": "plain language: condition",
+   "question": "Is there a diagnosis of low red blood cells?",
+   "kind": "yesno",
+   "truth": {
+    "yes": false,
+    "names": [
+     "anemia"
+    ],
+    "past": []
+   },
+   "id": "a129",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-10",
+   "category": "plain language: medicine",
+   "question": "Is the patient currently taking anything to lower cholesterol?",
+   "kind": "yesno",
+   "truth": {
+    "yes": true,
+    "names": [
+     "simvastatin"
+    ],
+    "past": [
+     "simvastatin"
+    ]
+   },
+   "id": "a130",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-10",
+   "category": "plain language: medicine",
+   "question": "Is the patient on a water pill right now?",
+   "kind": "yesno",
+   "truth": {
+    "yes": true,
+    "names": [
+     "hydrochlorothiazide"
+    ],
+    "past": [
+     "hydrochlorothiazide"
+    ]
+   },
+   "id": "a131",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-10",
+   "category": "vaccines",
+   "question": "Has the patient had a shingles shot?",
+   "kind": "yesno",
+   "truth": {
+    "yes": false,
+    "names": [
+     "zoster"
+    ],
+    "past": []
+   },
+   "id": "a132",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-11",
+   "category": "absence",
+   "question": "What is the patient allergic to?",
+   "kind": "absent",
+   "truth": {},
+   "id": "a133",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-11",
+   "category": "age",
+   "question": "How old is the patient?",
+   "kind": "number",
+   "truth": {
+    "number": 60
+   },
+   "id": "a134",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-11",
+   "category": "age at diagnosis",
+   "question": "How old was the patient when high blood pressure was first recorded?",
+   "kind": "number",
+   "truth": {
+    "number": 44
+   },
+   "id": "a135",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-11",
+   "category": "change over time",
+   "question": "Has the patient's LDL cholesterol gone up or down since the first result on record?",
+   "kind": "direction",
+   "truth": {
+    "way": "down"
+   },
+   "id": "a136",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-11",
+   "category": "diagnosis date",
+   "question": "When did the patient's obesity start?",
+   "kind": "date",
+   "truth": {
+    "date": "2006-08-24"
+   },
+   "id": "a137",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-11",
+   "category": "highest ever",
+   "question": "What is the highest HbA1c ever recorded for this patient?",
+   "kind": "value",
+   "truth": {
+    "values": [
+     3.39
+    ]
+   },
+   "id": "a138",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-11",
+   "category": "highest ever",
+   "question": "What is the highest LDL cholesterol ever recorded for this patient?",
+   "kind": "value",
+   "truth": {
+    "values": [
+     129.37
+    ]
+   },
+   "id": "a139",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-11",
+   "category": "highest ever",
+   "question": "What is the highest creatinine ever recorded for this patient?",
+   "kind": "value",
+   "truth": {
+    "values": [
+     5.65
+    ]
+   },
+   "id": "a140",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-11",
+   "category": "latest value",
+   "question": "What is the patient's latest HbA1c?",
+   "kind": "value",
+   "truth": {
+    "values": [
+     3.37
+    ]
+   },
+   "id": "a141",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-11",
+   "category": "plain language: condition",
+   "question": "Does the patient have a diagnosis of thinning bones?",
+   "kind": "yesno",
+   "truth": {
+    "yes": false,
+    "names": [
+     "osteoporosis"
+    ],
+    "past": []
+   },
+   "id": "a142",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-11",
+   "category": "plain language: medicine",
+   "question": "Is the patient currently on medicine for high blood pressure?",
+   "kind": "yesno",
+   "truth": {
+    "yes": true,
+    "names": [
+     "amlodipine",
+     "hydrochlorothiazide",
+     "lisinopril"
+    ],
+    "past": [
+     "amlodipine",
+     "hydrochlorothiazide",
+     "lisinopril"
+    ]
+   },
+   "id": "a143",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-11",
+   "category": "plain language: medicine",
+   "question": "Is the patient on a water pill right now?",
+   "kind": "yesno",
+   "truth": {
+    "yes": true,
+    "names": [
+     "hydrochlorothiazide"
+    ],
+    "past": [
+     "hydrochlorothiazide"
+    ]
+   },
+   "id": "a144",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-11",
+   "category": "plain language: medicine",
+   "question": "Is the patient using an inhaler at the moment?",
+   "kind": "yesno",
+   "truth": {
+    "yes": false,
+    "names": [
+     "albuterol"
+    ],
+    "past": []
+   },
+   "id": "a145",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-11",
+   "category": "plain language: result",
+   "question": "What is the patient's three-month average sugar test showing now?",
+   "kind": "value",
+   "truth": {
+    "values": [
+     3.37
+    ]
+   },
+   "id": "a146",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-11",
+   "category": "two results at once",
+   "question": "What are the latest HbA1c and the latest LDL cholesterol?",
+   "kind": "value",
+   "truth": {
+    "values": [
+     3.37,
+     79.05
+    ]
+   },
+   "id": "a147",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-11",
+   "category": "vaccines",
+   "question": "Has the patient had a shingles shot?",
+   "kind": "yesno",
+   "truth": {
+    "yes": true,
+    "names": [
+     "zoster"
+    ],
+    "past": []
+   },
+   "id": "a148",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-11",
+   "category": "visits",
+   "question": "When was the patient last seen?",
+   "kind": "date",
+   "truth": {
+    "date": "2026-12-17"
+   },
+   "id": "a149",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-12",
+   "category": "absence",
+   "question": "What is the patient allergic to?",
+   "kind": "absent",
+   "truth": {},
+   "id": "a150",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-12",
+   "category": "absence",
+   "question": "What is the patient's latest HbA1c?",
+   "kind": "absent",
+   "truth": {},
+   "id": "a151",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-12",
+   "category": "latest value",
+   "question": "What is the patient's latest LDL cholesterol?",
+   "kind": "value",
+   "truth": {
+    "values": [
+     72.79
+    ]
+   },
+   "id": "a152",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-12",
+   "category": "plain language: result",
+   "question": "What did the last test of the patient's clotting cells show?",
+   "kind": "value",
+   "truth": {
+    "values": [
+     335.53
+    ]
+   },
+   "id": "a153",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-12",
+   "category": "visits",
+   "question": "When was the patient last seen?",
+   "kind": "date",
+   "truth": {
+    "date": "2026-09-25"
+   },
+   "id": "a154",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-13",
+   "category": "age",
+   "question": "How old is the patient?",
+   "kind": "number",
+   "truth": {
+    "number": 44
+   },
+   "id": "a155",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-13",
+   "category": "diagnosis date",
+   "question": "When did the patient's anemia start?",
+   "kind": "date",
+   "truth": {
+    "date": "2007-10-17"
+   },
+   "id": "a156",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-13",
+   "category": "latest value",
+   "question": "What is the patient's latest body weight?",
+   "kind": "value",
+   "truth": {
+    "values": [
+     72.9
+    ]
+   },
+   "id": "a157",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-13",
+   "category": "plain language: condition",
+   "question": "Is there a diagnosis of low red blood cells?",
+   "kind": "yesno",
+   "truth": {
+    "yes": true,
+    "names": [
+     "anemia"
+    ],
+    "past": []
+   },
+   "id": "a158",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-13",
+   "category": "two results at once",
+   "question": "What are the latest HbA1c and the latest LDL cholesterol?",
+   "kind": "value",
+   "truth": {
+    "values": [
+     6.32,
+     170.79
+    ]
+   },
+   "id": "a159",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-13",
+   "category": "vaccines",
+   "question": "Has the patient had a shingles shot?",
+   "kind": "yesno",
+   "truth": {
+    "yes": false,
+    "names": [
+     "zoster"
+    ],
+    "past": []
+   },
+   "id": "a160",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-14",
+   "category": "age",
+   "question": "How old is the patient?",
+   "kind": "number",
+   "truth": {
+    "number": 48
+   },
+   "id": "a161",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-14",
+   "category": "count",
+   "question": "How many HbA1c results does the patient have on record?",
+   "kind": "number",
+   "truth": {
+    "number": 5
+   },
+   "id": "a162",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-14",
+   "category": "count",
+   "question": "How many LDL cholesterol results does the patient have on record?",
+   "kind": "number",
+   "truth": {
+    "number": 6
+   },
+   "id": "a163",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-14",
+   "category": "diagnosis date",
+   "question": "When did the patient's obesity start?",
+   "kind": "date",
+   "truth": {
+    "date": "2018-12-01"
+   },
+   "id": "a164",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-14",
+   "category": "highest ever",
+   "question": "What is the highest creatinine ever recorded for this patient?",
+   "kind": "value",
+   "truth": {
+    "values": [
+     3.2525
+    ]
+   },
+   "id": "a165",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-14",
+   "category": "latest date",
+   "question": "When was the patient's eGFR last measured?",
+   "kind": "date",
+   "truth": {
+    "date": "2025-12-30"
+   },
+   "id": "a166",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-14",
+   "category": "latest date",
+   "question": "When was the patient's platelet count last measured?",
+   "kind": "date",
+   "truth": {
+    "date": "2024-12-14"
+   },
+   "id": "a167",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-14",
+   "category": "plain language: result",
+   "question": "What did the last test of the patient's clotting cells show?",
+   "kind": "value",
+   "truth": {
+    "values": [
+     201.46
+    ]
+   },
+   "id": "a168",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-14",
+   "category": "two results at once",
+   "question": "What are the latest HbA1c and the latest LDL cholesterol?",
+   "kind": "value",
+   "truth": {
+    "values": [
+     6.0,
+     114.39
+    ]
+   },
+   "id": "a169",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-15",
+   "category": "count",
+   "question": "How many body weight results does the patient have on record?",
+   "kind": "number",
+   "truth": {
+    "number": 4
+   },
+   "id": "a170",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-15",
+   "category": "latest date",
+   "question": "When was the patient's body weight last measured?",
+   "kind": "date",
+   "truth": {
+    "date": "2025-06-25"
+   },
+   "id": "a171",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-15",
+   "category": "plain language: condition",
+   "question": "Does the patient have an underactive thyroid?",
+   "kind": "yesno",
+   "truth": {
+    "yes": false,
+    "names": [
+     "hypothyroidism"
+    ],
+    "past": []
+   },
+   "id": "a172",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-15",
+   "category": "plain language: medicine",
+   "question": "Does the patient take any medicine for diabetes at present?",
+   "kind": "yesno",
+   "truth": {
+    "yes": false,
+    "names": [
+     "metformin",
+     "insulin"
+    ],
+    "past": []
+   },
+   "id": "a173",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-15",
+   "category": "plain language: result",
+   "question": "How heavy is the patient now?",
+   "kind": "value",
+   "truth": {
+    "values": [
+     80.2
+    ]
+   },
+   "id": "a174",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-16",
+   "category": "allergies",
+   "question": "What is the patient allergic to?",
+   "kind": "set",
+   "truth": {
+    "names": [
+     "Latex",
+     "Mold",
+     "House dust mite",
+     "Animal dander",
+     "Tree pollen",
+     "Lisinopril",
+     "Penicillin V",
+     "Cow's milk",
+     "Tree nut"
+    ]
+   },
+   "id": "a175",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-16",
+   "category": "allergies",
+   "question": "Which foods must the patient avoid because of allergies?",
+   "kind": "set",
+   "truth": {
+    "names": [
+     "Cow's milk",
+     "Tree nut"
+    ]
+   },
+   "id": "a176",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-16",
+   "category": "count",
+   "question": "How many body weight results does the patient have on record?",
+   "kind": "number",
+   "truth": {
+    "number": 4
+   },
+   "id": "a177",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-16",
+   "category": "latest date",
+   "question": "When was the patient's LDL cholesterol last measured?",
+   "kind": "date",
+   "truth": {
+    "date": "2026-06-16"
+   },
+   "id": "a178",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-16",
+   "category": "plain language: condition",
+   "question": "Does the patient stop breathing during sleep, according to the diagnoses?",
+   "kind": "yesno",
+   "truth": {
+    "yes": false,
+    "names": [
+     "sleep apnea"
+    ],
+    "past": []
+   },
+   "id": "a179",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-16",
+   "category": "plain language: medicine",
+   "question": "Is the patient on a water pill right now?",
+   "kind": "yesno",
+   "truth": {
+    "yes": false,
+    "names": [
+     "hydrochlorothiazide"
+    ],
+    "past": []
+   },
+   "id": "a180",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-16",
+   "category": "plain language: result",
+   "question": "What did the last test of the patient's clotting cells show?",
+   "kind": "value",
+   "truth": {
+    "values": [
+     386.05
+    ]
+   },
+   "id": "a181",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-16",
+   "category": "plain language: result",
+   "question": "What is the patient's bad cholesterol at the moment?",
+   "kind": "value",
+   "truth": {
+    "values": [
+     100.32
+    ]
+   },
+   "id": "a182",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-17",
+   "category": "age",
+   "question": "How old is the patient?",
+   "kind": "number",
+   "truth": {
+    "number": 74
+   },
+   "id": "a183",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-17",
+   "category": "change over time",
+   "question": "Has the patient's LDL cholesterol gone up or down since the first result on record?",
+   "kind": "direction",
+   "truth": {
+    "way": "down"
+   },
+   "id": "a184",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-17",
+   "category": "current medicine by name",
+   "question": "Is the patient currently taking simvastatin?",
+   "kind": "yesno",
+   "truth": {
+    "yes": true,
+    "names": [
+     "simvastatin"
+    ],
+    "past": [
+     "simvastatin"
+    ]
+   },
+   "id": "a185",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-17",
+   "category": "diagnosis date",
+   "question": "When did the patient's prediabetes start?",
+   "kind": "date",
+   "truth": {
+    "date": "1994-12-29"
+   },
+   "id": "a186",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-17",
+   "category": "latest date",
+   "question": "When was the patient's eGFR last measured?",
+   "kind": "date",
+   "truth": {
+    "date": "2026-05-08"
+   },
+   "id": "a187",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-17",
+   "category": "latest value",
+   "question": "What is the patient's latest platelet count?",
+   "kind": "value",
+   "truth": {
+    "values": [
+     340.86
+    ]
+   },
+   "id": "a188",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-17",
+   "category": "plain language: condition",
+   "question": "Does the patient have an underactive thyroid?",
+   "kind": "yesno",
+   "truth": {
+    "yes": true,
+    "names": [
+     "hypothyroidism"
+    ],
+    "past": []
+   },
+   "id": "a189",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-17",
+   "category": "plain language: condition",
+   "question": "Does the patient have heart disease?",
+   "kind": "yesno",
+   "truth": {
+    "yes": true,
+    "names": [
+     "ischemic heart disease"
+    ],
+    "past": []
+   },
+   "id": "a190",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-17",
+   "category": "plain language: condition",
+   "question": "Is there a diagnosis of low red blood cells?",
+   "kind": "yesno",
+   "truth": {
+    "yes": true,
+    "names": [
+     "anemia"
+    ],
+    "past": []
+   },
+   "id": "a191",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-17",
+   "category": "plain language: medicine",
+   "question": "Is the patient currently on medicine for high blood pressure?",
+   "kind": "yesno",
+   "truth": {
+    "yes": true,
+    "names": [
+     "metoprolol"
+    ],
+    "past": []
+   },
+   "id": "a192",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-17",
+   "category": "plain language: medicine",
+   "question": "Is the patient currently taking anything to lower cholesterol?",
+   "kind": "yesno",
+   "truth": {
+    "yes": true,
+    "names": [
+     "simvastatin"
+    ],
+    "past": [
+     "simvastatin"
+    ]
+   },
+   "id": "a193",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-17",
+   "category": "plain language: medicine",
+   "question": "Is the patient on a water pill right now?",
+   "kind": "yesno",
+   "truth": {
+    "yes": false,
+    "names": [
+     "hydrochlorothiazide"
+    ],
+    "past": []
+   },
+   "id": "a194",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-17",
+   "category": "plain language: result",
+   "question": "How heavy is the patient now?",
+   "kind": "value",
+   "truth": {
+    "values": [
+     71.3
+    ]
+   },
+   "id": "a195",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-17",
+   "category": "plain language: result",
+   "question": "What is the patient's bad cholesterol at the moment?",
+   "kind": "value",
+   "truth": {
+    "values": [
+     148.73
+    ]
+   },
+   "id": "a196",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-17",
+   "category": "two results at once",
+   "question": "What are the latest HbA1c and the latest LDL cholesterol?",
+   "kind": "value",
+   "truth": {
+    "values": [
+     6.0,
+     148.73
+    ]
+   },
+   "id": "a197",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-17",
+   "category": "vaccines",
+   "question": "Has the patient had a shingles shot?",
+   "kind": "yesno",
+   "truth": {
+    "yes": false,
+    "names": [
+     "zoster"
+    ],
+    "past": []
+   },
+   "id": "a198",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-17",
+   "category": "visits",
+   "question": "When was the patient last seen?",
+   "kind": "date",
+   "truth": {
+    "date": "2026-05-08"
+   },
+   "id": "a199",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-18",
+   "category": "age",
+   "question": "How old is the patient?",
+   "kind": "number",
+   "truth": {
+    "number": 76
+   },
+   "id": "a200",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-18",
+   "category": "age at diagnosis",
+   "question": "How old was the patient when prediabetes was first recorded?",
+   "kind": "number",
+   "truth": {
+    "number": 53
+   },
+   "id": "a201",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-18",
+   "category": "allergies",
+   "question": "What is the patient allergic to?",
+   "kind": "set",
+   "truth": {
+    "names": [
+     "Mold",
+     "House dust mite",
+     "Animal dander",
+     "Grass pollen",
+     "Tree pollen",
+     "Eggs (edible)",
+     "Shellfish",
+     "Fish"
+    ]
+   },
+   "id": "a202",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-18",
+   "category": "allergies",
+   "question": "Which foods must the patient avoid because of allergies?",
+   "kind": "set",
+   "truth": {
+    "names": [
+     "Eggs (edible)",
+     "Shellfish",
+     "Fish"
+    ]
+   },
+   "id": "a203",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-18",
+   "category": "change over time",
+   "question": "Has the patient's HbA1c gone up or down since the first result on record?",
+   "kind": "direction",
+   "truth": {
+    "way": "up"
+   },
+   "id": "a204",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-18",
+   "category": "change over time",
+   "question": "Has the patient's creatinine gone up or down since the first result on record?",
+   "kind": "direction",
+   "truth": {
+    "way": "up"
+   },
+   "id": "a205",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-18",
+   "category": "diagnosis date",
+   "question": "When did the patient's anemia start?",
+   "kind": "date",
+   "truth": {
+    "date": "2004-12-28"
+   },
+   "id": "a206",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-18",
+   "category": "diagnosis date",
+   "question": "When did the patient's obesity start?",
+   "kind": "date",
+   "truth": {
+    "date": "1989-09-19"
+   },
+   "id": "a207",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-18",
+   "category": "highest ever",
+   "question": "What is the highest HbA1c ever recorded for this patient?",
+   "kind": "value",
+   "truth": {
+    "values": [
+     6.39
+    ]
+   },
+   "id": "a208",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-18",
+   "category": "latest date",
+   "question": "When was the patient's body weight last measured?",
+   "kind": "date",
+   "truth": {
+    "date": "2026-04-28"
+   },
+   "id": "a209",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-18",
+   "category": "latest value",
+   "question": "What is the patient's latest creatinine?",
+   "kind": "value",
+   "truth": {
+    "values": [
+     0.88
+    ]
+   },
+   "id": "a210",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-18",
+   "category": "plain language: medicine",
+   "question": "Does the patient take any medicine for diabetes at present?",
+   "kind": "yesno",
+   "truth": {
+    "yes": false,
+    "names": [
+     "metformin",
+     "insulin"
+    ],
+    "past": []
+   },
+   "id": "a211",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-18",
+   "category": "plain language: medicine",
+   "question": "Is the patient currently taking anything to lower cholesterol?",
+   "kind": "yesno",
+   "truth": {
+    "yes": false,
+    "names": [
+     "simvastatin",
+     "atorvastatin"
+    ],
+    "past": []
+   },
+   "id": "a212",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-18",
+   "category": "plain language: result",
+   "question": "What is the patient's three-month average sugar test showing now?",
+   "kind": "value",
+   "truth": {
+    "values": [
+     6.25
+    ]
+   },
+   "id": "a213",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-18",
+   "category": "two results at once",
+   "question": "What are the latest HbA1c and the latest LDL cholesterol?",
+   "kind": "value",
+   "truth": {
+    "values": [
+     6.25,
+     203.75
+    ]
+   },
+   "id": "a214",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-18",
+   "category": "vaccines",
+   "question": "Has the patient had a shingles shot?",
+   "kind": "yesno",
+   "truth": {
+    "yes": false,
+    "names": [
+     "zoster"
+    ],
+    "past": []
+   },
+   "id": "a215",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-19",
+   "category": "absence",
+   "question": "What is the patient allergic to?",
+   "kind": "absent",
+   "truth": {},
+   "id": "a216",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-19",
+   "category": "age",
+   "question": "How old is the patient?",
+   "kind": "number",
+   "truth": {
+    "number": 57
+   },
+   "id": "a217",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-19",
+   "category": "age at diagnosis",
+   "question": "How old was the patient when anemia was first recorded?",
+   "kind": "number",
+   "truth": {
+    "number": 34
+   },
+   "id": "a218",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-19",
+   "category": "age at diagnosis",
+   "question": "How old was the patient when high blood pressure was first recorded?",
+   "kind": "number",
+   "truth": {
+    "number": 56
+   },
+   "id": "a219",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-19",
+   "category": "current medicine by name",
+   "question": "Is the patient currently taking lisinopril?",
+   "kind": "yesno",
+   "truth": {
+    "yes": true,
+    "names": [
+     "lisinopril"
+    ],
+    "past": [
+     "lisinopril"
+    ]
+   },
+   "id": "a220",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-19",
+   "category": "diagnosis date",
+   "question": "When did the patient's anemia start?",
+   "kind": "date",
+   "truth": {
+    "date": "2004-03-04"
+   },
+   "id": "a221",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-19",
+   "category": "diagnosis date",
+   "question": "When did the patient's high blood pressure start?",
+   "kind": "date",
+   "truth": {
+    "date": "2026-01-22"
+   },
+   "id": "a222",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-19",
+   "category": "latest value",
+   "question": "What is the patient's latest platelet count?",
+   "kind": "value",
+   "truth": {
+    "values": [
+     170.9
+    ]
+   },
+   "id": "a223",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-19",
+   "category": "latest value",
+   "question": "What was the most recent blood pressure?",
+   "kind": "value",
+   "truth": {
+    "values": [
+     98.0,
+     127.0
+    ]
+   },
+   "id": "a224",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-19",
+   "category": "plain language: condition",
+   "question": "Is there a diagnosis of low red blood cells?",
+   "kind": "yesno",
+   "truth": {
+    "yes": true,
+    "names": [
+     "anemia"
+    ],
+    "past": []
+   },
+   "id": "a225",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-19",
+   "category": "plain language: medicine",
+   "question": "Is the patient using an inhaler at the moment?",
+   "kind": "yesno",
+   "truth": {
+    "yes": false,
+    "names": [
+     "albuterol"
+    ],
+    "past": []
+   },
+   "id": "a226",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-19",
+   "category": "plain language: result",
+   "question": "How heavy is the patient now?",
+   "kind": "value",
+   "truth": {
+    "values": [
+     76.6
+    ]
+   },
+   "id": "a227",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-19",
+   "category": "plain language: result",
+   "question": "How well are the patient's kidneys filtering, according to the newest test?",
+   "kind": "value",
+   "truth": {
+    "values": [
+     149.84
+    ]
+   },
+   "id": "a228",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-19",
+   "category": "plain language: result",
+   "question": "What did the last test of the patient's clotting cells show?",
+   "kind": "value",
+   "truth": {
+    "values": [
+     170.9
+    ]
+   },
+   "id": "a229",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-19",
+   "category": "two results at once",
+   "question": "What are the latest HbA1c and the latest LDL cholesterol?",
+   "kind": "value",
+   "truth": {
+    "values": [
+     5.94,
+     113.13
+    ]
+   },
+   "id": "a230",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-19",
+   "category": "vaccines",
+   "question": "Has the patient had a shingles shot?",
+   "kind": "yesno",
+   "truth": {
+    "yes": true,
+    "names": [
+     "zoster"
+    ],
+    "past": []
+   },
+   "id": "a231",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-19",
+   "category": "visits",
+   "question": "When was the patient last seen?",
+   "kind": "date",
+   "truth": {
+    "date": "2026-12-10"
+   },
+   "id": "a232",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-20",
+   "category": "absence",
+   "question": "What is the patient allergic to?",
+   "kind": "absent",
+   "truth": {},
+   "id": "a233",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-20",
+   "category": "age",
+   "question": "How old is the patient?",
+   "kind": "number",
+   "truth": {
+    "number": 66
+   },
+   "id": "a234",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-20",
+   "category": "age at diagnosis",
+   "question": "How old was the patient when prediabetes was first recorded?",
+   "kind": "number",
+   "truth": {
+    "number": 42
+   },
+   "id": "a235",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-20",
+   "category": "change over time",
+   "question": "Has the patient's LDL cholesterol gone up or down since the first result on record?",
+   "kind": "direction",
+   "truth": {
+    "way": "down"
+   },
+   "id": "a236",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-20",
+   "category": "count",
+   "question": "How many HbA1c results does the patient have on record?",
+   "kind": "number",
+   "truth": {
+    "number": 11
+   },
+   "id": "a237",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-20",
+   "category": "count",
+   "question": "How many creatinine results does the patient have on record?",
+   "kind": "number",
+   "truth": {
+    "number": 11
+   },
+   "id": "a238",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-20",
+   "category": "count",
+   "question": "How many eGFR results does the patient have on record?",
+   "kind": "number",
+   "truth": {
+    "number": 11
+   },
+   "id": "a239",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-20",
+   "category": "current medicine by name",
+   "question": "Is the patient currently taking hydrochlorothiazide?",
+   "kind": "yesno",
+   "truth": {
+    "yes": true,
+    "names": [
+     "hydrochlorothiazide"
+    ],
+    "past": [
+     "hydrochlorothiazide"
+    ]
+   },
+   "id": "a240",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-20",
+   "category": "highest ever",
+   "question": "What is the highest LDL cholesterol ever recorded for this patient?",
+   "kind": "value",
+   "truth": {
+    "values": [
+     112.53
+    ]
+   },
+   "id": "a241",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-20",
+   "category": "highest ever",
+   "question": "What is the highest eGFR ever recorded for this patient?",
+   "kind": "value",
+   "truth": {
+    "values": [
+     159.33
+    ]
+   },
+   "id": "a242",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-20",
+   "category": "latest date",
+   "question": "When was the patient's HbA1c last measured?",
+   "kind": "date",
+   "truth": {
+    "date": "2026-09-11"
+   },
+   "id": "a243",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-20",
+   "category": "latest value",
+   "question": "What is the patient's latest platelet count?",
+   "kind": "value",
+   "truth": {
+    "values": [
+     405.57
+    ]
+   },
+   "id": "a244",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-20",
+   "category": "plain language: condition",
+   "question": "Has the patient been diagnosed with asthma?",
+   "kind": "yesno",
+   "truth": {
+    "yes": false,
+    "names": [
+     "asthma"
+    ],
+    "past": []
+   },
+   "id": "a245",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-20",
+   "category": "plain language: medicine",
+   "question": "Is the patient currently on medicine for high blood pressure?",
+   "kind": "yesno",
+   "truth": {
+    "yes": true,
+    "names": [
+     "hydrochlorothiazide",
+     "lisinopril"
+    ],
+    "past": [
+     "hydrochlorothiazide",
+     "lisinopril"
+    ]
+   },
+   "id": "a246",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-20",
+   "category": "plain language: result",
+   "question": "How heavy is the patient now?",
+   "kind": "value",
+   "truth": {
+    "values": [
+     92.0
+    ]
+   },
+   "id": "a247",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-20",
+   "category": "plain language: result",
+   "question": "What is the patient's bad cholesterol at the moment?",
+   "kind": "value",
+   "truth": {
+    "values": [
+     91.95
+    ]
+   },
+   "id": "a248",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-20",
+   "category": "plain language: result",
+   "question": "What is the patient's three-month average sugar test showing now?",
+   "kind": "value",
+   "truth": {
+    "values": [
+     5.91
+    ]
+   },
+   "id": "a249",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-20",
+   "category": "two results at once",
+   "question": "What are the latest HbA1c and the latest LDL cholesterol?",
+   "kind": "value",
+   "truth": {
+    "values": [
+     5.91,
+     91.95
+    ]
+   },
+   "id": "a250",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-20",
+   "category": "vaccines",
+   "question": "Has the patient had a shingles shot?",
+   "kind": "yesno",
+   "truth": {
+    "yes": false,
+    "names": [
+     "zoster"
+    ],
+    "past": []
+   },
+   "id": "a251",
+   "split": "test"
+  },
+  {
+   "patient_id": "syn-20",
+   "category": "visits",
+   "question": "When was the patient last seen?",
+   "kind": "date",
+   "truth": {
+    "date": "2026-09-25"
+   },
+   "id": "a252",
+   "split": "test"
+  }
+ ]
+}

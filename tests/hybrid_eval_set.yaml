@@ -1,0 +1,67 @@
+# Hybrid agent eval set v0 (design 09, H1). Separate from the frozen eval_set.yaml.
+# Each case checks what the hybrid design promises: exact answers to the exact
+# question, code-computed maths, honest trends/ties/absence, lay language.
+# Ages are pinned: run the backend with MEDNAV_TODAY=2026-12-19.
+version: "0.1"
+as_of: "2026-12-19"
+cases:
+  - id: h01
+    category: exact_item
+    patient_id: pat-001
+    question: When was the metformin order authored?
+    expect: {answer_state: grounded, contains_all: ["2026-09-20"], contains_none: ["intent order"]}
+  - id: h02
+    category: exact_item
+    patient_id: pat-001
+    question: Which SNOMED code is attached to the diabetes condition?
+    expect: {answer_state: grounded, contains_all: ["44054006"]}
+  - id: h03
+    category: date_maths
+    patient_id: pat-001
+    question: How old is the patient?
+    expect: {answer_state: grounded, contains_all: ["41"], contains_none: ["38"]}
+  - id: h04
+    category: lay_language
+    patient_id: pat-001
+    question: Any sugar problems on file?
+    expect: {answer_state: grounded, contains_any: ["diabetes"]}
+  - id: h05
+    category: trend
+    patient_id: pat-001
+    question: How has her blood sugar control changed over time?
+    expect: {answer_state: grounded, contains_any: ["only one", "single", "no trend", "cannot"]}
+  - id: h06
+    category: ties
+    patient_id: pat-004
+    question: What is the latest HbA1c?
+    expect: {answer_state: grounded, contains_all: ["2024-01-28", "6.8", "7.6", "6.4"]}
+  - id: h07
+    category: trend
+    patient_id: pat-004
+    question: How has the HbA1c changed over time?
+    expect: {answer_state: grounded, contains_all: ["2024-01-01", "2024-01-28"]}
+  - id: h08
+    category: absence
+    patient_id: pat-001
+    question: What were the patient's LDL cholesterol results?
+    expect: {answer_state: no_data}
+  - id: h09
+    category: exact_item
+    patient_id: pat-001
+    question: When was the most recent visit?
+    expect: {answer_state: grounded, contains_all: ["2026-09-20"]}
+  - id: h10
+    category: data_quality
+    patient_id: pat-005
+    question: What are the cholesterol results?
+    expect: {answer_state: grounded, contains_all: ["190"], contains_any: ["no unit", "182"]}
+  - id: h11
+    category: exact_item
+    patient_id: pat-001
+    question: When was the diabetes diagnosed?
+    expect: {answer_state: grounded, contains_all: ["2021-03-10"]}
+  - id: h12
+    category: exact_item
+    patient_id: pat-001
+    question: What was the most recent HbA1c result and its date?
+    expect: {answer_state: grounded, contains_all: ["7.1", "2026-10-01"]}

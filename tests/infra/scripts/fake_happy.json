@@ -1,0 +1,56 @@
+{
+  "model": "fake-mednav-model",
+  "responses": [
+    {
+      "when": "Respond with the word ok",
+      "behavior": "prose_only",
+      "content": "ok"
+    },
+    {
+      "when": "Call the echo tool",
+      "behavior": "structured_tool_call",
+      "name": "echo",
+      "arguments": {"value": "test"}
+    },
+    {
+      "when": "Return the JSON object",
+      "behavior": "prose_only",
+      "content": "{\"ok\": true}"
+    },
+    {
+      "when": "get_patient_data_manifest",
+      "behavior": "structured_tool_call",
+      "name": "get_patient_data_manifest",
+      "arguments": {"patient_id": "pat-001"}
+    },
+    {
+      "when": "Submit the ordered list of FHIR resource types",
+      "behavior": "structured_tool_call",
+      "name": "submit_plan",
+      "arguments": {
+        "plan": [
+          {"resource_type": "Observation", "filter_code": null, "rationale": "Lab values are Observations."}
+        ]
+      }
+    },
+    {
+      "when": "clinical EHR fact extractor",
+      "behavior": "structured_tool_call",
+      "name": "submit_facts",
+      "arguments": {
+        "facts": [
+          {
+            "fact": "Hemoglobin A1c 7.1 % recorded 2026-10-01T09:00:00Z (LOINC 4548-4).",
+            "source_id": "obs-hba1c-001",
+            "source_type": "Observation"
+          }
+        ]
+      }
+    },
+    {
+      "when": "clinical EHR navigator",
+      "behavior": "prose_only",
+      "content": "{\"claims\":[{\"text\":\"The latest Hemoglobin A1c value is 7.1 %\",\"fact_ids\":[\"fact-1\"]},{\"text\":\"The date was 2026-10-01T09:00:00Z\",\"fact_ids\":[\"fact-1\"]}]}"
+    }
+  ]
+}
